@@ -234,10 +234,12 @@ details p { margin-top: 10px; color: var(--ink-2); max-width: 68ch; }
 footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 14px; color: var(--ink-3); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
 
+/* The portal mockup stays a desktop app on every screen: below 1080px it is scaled down whole, never reflowed. */
+.window-fit { width: 100%; }
+.window-fit .window { transform-origin: top left; }
+
 @media (max-width: 920px) {
   .nav-links a:not(.btn) { display: none; }
-  .app { grid-template-columns: 1fr; }
-  .side { border-right: 0; border-bottom: 1px solid var(--hairline); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story, .about, .proof, .price-grid, .guarantee { grid-template-columns: 1fr; gap: 28px; }
   .timeline { grid-template-columns: 1fr; }
@@ -248,11 +250,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (max-width: 600px) {
   .stats, .pains, .fit, .vs { grid-template-columns: 1fr; }
-  .ad { grid-template-columns: 40px minmax(0, 1fr); }
-  .est { grid-column: 2; }
-  .mine { max-width: 90%; }
-  .msgs { padding: 18px 16px; }
-  .composer { padding: 12px 14px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -563,6 +560,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var nav = document.getElementById("nav");
   function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script>
+(function () { // keep the portal mockup at desktop layout; scale it to fit narrow screens
+  var w = document.querySelector('.portal .window'); if (!w) return;
+  var box = document.createElement('div'); box.className = 'window-fit';
+  w.parentNode.insertBefore(box, w); box.appendChild(w);
+  var D = 1080;
+  function fit() {
+    var avail = box.clientWidth;
+    if (avail >= D) { w.style.width = ''; w.style.transform = ''; box.style.height = ''; return; }
+    var s = avail / D;
+    w.style.width = D + 'px'; w.style.transform = 'scale(' + s + ')';
+    box.style.height = Math.ceil(w.offsetHeight * s) + 'px';
+  }
+  addEventListener('resize', fit); fit();
+  if (document.fonts) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
