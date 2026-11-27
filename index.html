@@ -12,15 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Software Sensei, v2 (2026-11-26). Forest + mint highlighter accent. No italic serif. */
+/* Software Sensei, v3 (2026-11-26): the offer, part by part. Forest + mint highlighter. */
 :root {
-  --forest-700: #0f4a37; --forest-500: #3e8e6e; --mint-100: #d6eee3;
+  --forest-700: #0f4a37; --forest-500: #3e8e6e; --mint-100: #d6eee3; --mint-200: #b9d9c9;
   --ink: #0e1311; --ink-2: #4b4d55; --ink-3: #6b6e76;
   --paper: #fafaf6; --surface: #fff; --wash: #f4f3ef; --hairline: #e6e4de;
-  --d-bg: #0d1512; --d-card: #131e1a; --d-line: #1f2b26; --d-text: #c9d6d0; --d-muted: #9fb3aa; --d-accent: #7fe0b6; --d-chip: #173d30;
   --sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --shadow-card: 0 1px 2px rgba(14,19,17,.05), 0 0 0 1px rgba(14,19,17,.06);
-  --shadow-window: 0 30px 70px -30px rgba(14,19,17,.45);
+  --shadow-ui: 0 30px 70px -34px rgba(14,19,17,.3), 0 0 0 1px rgba(14,19,17,.07);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -31,19 +29,15 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--forest-700); }
-.h2 { font-size: clamp(32px, 4.6vw, 46px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; }
+.h2 { font-size: clamp(30px, 4.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
 .hl { background: var(--mint-100); padding: 0 .18em; border-radius: .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.lead { font-size: 19px; line-height: 1.55; color: var(--ink-2); }
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--forest-700); color: #fff; font-weight: 600; text-decoration: none;
   padding: 14px 22px; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.12); white-space: nowrap; }
 .btn:hover { background: #0b3b2c; }
 .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--forest-500); outline-offset: 3px; border-radius: 6px; }
 .btn svg { width: 16px; height: 16px; }
-section { padding-block: 96px; }
-.sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; max-width: 880px; }
-.center { text-align: center; align-items: center; margin-inline: auto; }
-.card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-card); }
 .mark { width: 28px; height: 28px; border-radius: 8px; display: block; flex: none; }
+.ex { font-size: 12px; color: var(--ink-3); }
 
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,246,.86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top, 0px); }
@@ -56,123 +50,106 @@ section { padding-block: 96px; }
 .nav .btn { padding: 10px 16px; font-size: 15px; border-radius: 10px; }
 
 /* Hero */
-.hero { padding-top: 72px; padding-bottom: 32px; text-align: center; }
+.hero { padding: 72px 0 40px; text-align: center; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 980px; margin: 0 auto; }
 .hero h1 { font-size: clamp(38px, 6.4vw, 70px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
-.hero .lead { max-width: 640px; font-size: 20px; }
+.hero .lead { max-width: 640px; font-size: 20px; line-height: 1.55; color: var(--ink-2); }
 .hero .lead b { color: var(--ink); font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; }
 .cta-note { font-size: 15px; color: var(--ink-3); }
 
-/* Portal (Dashboard C): desktop layout at every size, scaled to fit */
+/* Portal: light app, desktop layout at every size (scaled to fit) */
 .portal { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .window-fit { width: 100%; }
-.window { width: 100%; background: var(--d-bg); color: var(--d-text); border-radius: 16px; box-shadow: var(--shadow-window); overflow: hidden; text-align: left; font-size: 13.5px; line-height: 1.5;
+.window { width: 100%; height: 560px; background: #fff; color: var(--ink-2); border-radius: 16px; box-shadow: 0 30px 70px -30px rgba(14,19,17,.22), 0 0 0 1px rgba(14,19,17,.08); overflow: hidden; text-align: left; font-size: 13.5px; line-height: 1.5;
   display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px; transform-origin: top left; }
-.window b { color: #fff; }
-.w-nav { border-right: 1px solid var(--d-line); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
-.w-org { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; color: #fff; font-weight: 600; }
-.w-org i { width: 22px; height: 22px; border-radius: 6px; background: var(--d-accent); display: block; }
+.window b { color: var(--ink); }
+.w-nav { background: var(--wash); border-right: 1px solid var(--hairline); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+.w-org { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; color: var(--ink); font-weight: 600; }
+.w-org i, .w-av { width: 22px; height: 22px; border-radius: 6px; background: var(--forest-700); display: block; flex: none; }
+.w-av { width: 26px; height: 26px; border-radius: 7px; }
 .w-nav span { padding: 8px 10px; border-radius: 8px; display: flex; justify-content: space-between; }
-.w-nav .on { background: var(--d-chip); color: #fff; font-weight: 600; }
-.w-nav em { font-style: normal; color: var(--d-accent); font-weight: 700; }
+.w-nav .on { background: var(--mint-100); color: var(--forest-700); font-weight: 600; }
+.w-nav em { font-style: normal; color: var(--forest-700); font-weight: 700; }
 .w-main { display: flex; flex-direction: column; min-width: 0; }
-.w-head { padding: 14px 22px; border-bottom: 1px solid var(--d-line); color: #fff; font-weight: 600; }
-.w-head span { color: var(--d-muted); font-weight: 400; }
-.w-msgs { flex-grow: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.w-head { padding: 14px 22px; border-bottom: 1px solid var(--hairline); color: var(--ink); font-weight: 600; }
+.w-head span { color: var(--ink-3); font-weight: 400; }
+.w-msgs { flex-grow: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 .w-row { display: flex; gap: 10px; }
-.w-av { flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--d-accent); display: block; }
-.w-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.w-card { background: var(--d-card); border: 1px solid var(--d-line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.w-card { background: #f7f7f4; border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-left: 36px; }
 .w-ad { display: flex; align-items: center; gap: 12px; }
-.w-thumb { width: 54px; height: 36px; border-radius: 6px; background: #1f4a3b; flex: none; }
-.w-thumb.t2 { background: #26614c; }
-.w-ad span:nth-child(2) { flex-grow: 1; }
-.w-est { color: var(--d-accent); font-size: 12px; white-space: nowrap; }
+.w-ad span:first-child { flex-grow: 1; }
+.w-est { color: var(--forest-700); font-size: 12px; white-space: nowrap; font-weight: 600; }
 .w-btns { display: flex; gap: 8px; }
-.w-btns span { border: 1px solid #2c3c35; padding: 6px 12px; border-radius: 8px; }
-.w-btns .go { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-bg); font-weight: 600; }
-.w-mine { align-self: flex-end; background: var(--d-chip); color: #fff; border-radius: 14px 14px 4px 14px; padding: 10px 14px; max-width: 70%; }
-.w-link { color: var(--d-accent); font-weight: 600; }
-.w-compose { padding: 12px 18px 16px; border-top: 1px solid var(--d-line); }
-.w-compose div { border: 1px solid #2c3c35; border-radius: 12px; padding: 12px 14px; color: #6f857b; }
-.w-rail { border-left: 1px solid var(--d-line); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-.w-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--d-muted); }
-.w-big { font-size: 30px; color: #fff; letter-spacing: -0.02em; font-weight: 700; }
-.w-bar { height: 6px; background: var(--d-line); border-radius: 3px; } .w-bar i { display: block; height: 6px; width: 100%; background: var(--d-accent); border-radius: 3px; }
+.w-btns span { border: 1px solid var(--hairline); padding: 6px 12px; border-radius: 8px; background: #fff; }
+.w-btns .go { background: var(--forest-700); border-color: var(--forest-700); color: #fff; font-weight: 600; }
+.w-sale b { color: var(--forest-700) !important; }
+.w-typing { display: flex; gap: 10px; align-items: center; }
+.w-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--forest-500); display: inline-block; animation: blink 1s infinite; }
+.w-typing i:nth-child(3) { animation-delay: .2s; } .w-typing i:nth-child(4) { animation-delay: .4s; }
+@keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.w-compose { padding: 12px 18px 16px; border-top: 1px solid var(--hairline); }
+.w-compose div { border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; color: #9a9ca3; }
+.w-rail { border-left: 1px solid var(--hairline); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.w-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.w-big { font-size: 30px; color: var(--ink); letter-spacing: -0.02em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.w-bar { height: 6px; background: var(--hairline); border-radius: 3px; } .w-bar i { display: block; height: 6px; width: 97%; background: var(--forest-700); border-radius: 3px; transition: width .4s; }
 .w-kv { display: flex; justify-content: space-between; }
-.w-sep { border-top: 1px solid var(--d-line); padding-top: 12px; }
-.w-accent { color: var(--d-accent) !important; }
+.w-sep { border-top: 1px solid var(--hairline); padding-top: 12px; }
 .caption { font-size: 14px; color: var(--ink-3); }
+.js-dash .step { display: none; }
+.js-dash .step.show { display: flex; animation: pop .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* Stats strip */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
-.stat { padding: 22px; display: flex; flex-direction: column; gap: 6px; text-align: center; }
-.stat .k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--forest-700); }
-.stat .v { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
-.stat .v small { font-size: 16px; font-weight: 500; color: var(--ink-3); }
-.stat p { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
-
-/* Offer stack (value stack) */
-.stack { max-width: 880px; margin: 0 auto; background: var(--surface); border-radius: 18px; box-shadow: 0 30px 70px -30px rgba(14,19,17,.22), 0 0 0 1px rgba(14,19,17,.06); overflow: hidden; }
-.stack-row { display: flex; justify-content: space-between; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--hairline); font-size: 16px; line-height: 1.5; }
-.stack-row span span { color: var(--ink-2); }
-.stack-row > b { white-space: nowrap; }
-.stack-total { display: flex; justify-content: space-between; gap: 16px; padding: 18px 28px; background: var(--wash); font-size: 17px; }
-.stack-total b { text-decoration: line-through; color: var(--ink-2); }
-.stack-price { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 28px; background: var(--forest-700); color: #fff; flex-wrap: wrap; }
-.stack-price b { font-size: 30px; letter-spacing: -0.02em; }
-.stack-price b small { font-size: 17px; font-weight: 500; color: var(--mint-100); }
-
-/* Why different */
-.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.way { padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-.way .lbl { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.way ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-.way li { display: flex; gap: 10px; }
-.way li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
-.way.gm { background: var(--forest-700); color: #fff; border-radius: 16px; }
-.way.gm .lbl { color: var(--mint-100); }
-.way.gm ul { color: #fff; }
-
-/* Your week */
-.week { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; font-size: 15.5px; line-height: 1.5; }
-.week > div { padding: 18px 22px; border-top: 1px solid var(--hairline); }
-.week .th { border-top: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); background: var(--wash); padding-block: 14px; }
-.week .rl { color: var(--ink-3); }
-.week .now { color: var(--ink-2); }
-.week .gm { background: var(--mint-100); font-weight: 600; border-top-color: rgba(15,74,55,.15); }
-.week .th.gm { color: var(--forest-700); background: var(--mint-100); }
-
-/* Results */
-.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.result { padding: 26px; display: flex; flex-direction: column; gap: 10px; }
-.result .lbl { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.result .num { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.result p { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+/* Offer sections */
+.part { padding: 96px 0; border-top: 1px solid var(--hairline); }
+.part:first-of-type { border-top: 0; }
+.part-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: center; }
+.part-text { display: flex; flex-direction: column; gap: 18px; }
+.part-text p { font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.value { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--forest-700); border: 1px solid var(--mint-200); border-radius: 99px; padding: 4px 12px; }
+.ui { background: #fff; border-radius: 18px; box-shadow: var(--shadow-ui); padding: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+.ui-head { display: flex; justify-content: space-between; font-size: 13px; }
+.ui-head span { color: var(--forest-700); font-weight: 600; }
+.ads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ad { display: flex; flex-direction: column; gap: 6px; }
+.ad div { height: 150px; border-radius: 10px; padding: 10px; font-size: 12.5px; font-weight: 600; display: flex; align-items: flex-end; color: #fff; background: var(--forest-700); }
+.ad.a2 div { background: var(--forest-500); } .ad.a3 div { background: var(--mint-100); color: var(--forest-700); }
+.ad span { font-size: 12px; color: var(--ink-2); } .ad.a1 span { color: var(--forest-700); font-weight: 600; }
+.week { border-top: 1px solid var(--hairline); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+.days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; text-align: center; color: var(--ink-3); }
+.days i { height: 70px; border-radius: 6px; background: var(--forest-700); display: block; } .days i.l { background: var(--forest-500); }
+.closer { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hairline); }
+.closer .face { width: 34px; height: 34px; border-radius: 50%; background: var(--mint-100); flex: none; }
+.closer .who { flex-grow: 1; } .closer .who small { display: block; color: var(--ink-3); font-size: 12.5px; }
+.coach { background: var(--wash); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
+.coach b { font-size: 13px; color: var(--forest-700); }
+.rep { overflow: hidden; padding: 0; }
+.rep-head { padding: 12px 18px; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; }
+.rep-head span { color: var(--forest-700); font-weight: 600; }
+.rep-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; color: var(--ink-2); }
+.appr { border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--ink); }
+.appr span:last-child { background: var(--forest-700); color: #fff; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: 13px; }
+.ask { align-self: flex-end; background: var(--mint-100); color: var(--ink); border-radius: 12px 12px 4px 12px; padding: 8px 12px; }
 
 /* Pricing */
-.price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.inhouse { padding: 28px; display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; color: var(--ink-2); }
-.inhouse .lbl, .ours .lbl { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.kv { display: flex; justify-content: space-between; gap: 16px; }
-.inhouse .tot { border-top: 1px solid var(--hairline); padding-top: 12px; color: var(--ink); font-weight: 700; }
-.inhouse .tot b:last-child { font-size: 22px; }
-.ours { background: var(--forest-700); color: var(--mint-100); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; }
-.ours .lbl { color: var(--mint-100); }
-.ours .price { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: #fff; line-height: 1.1; }
-.ours .price small { font-size: 18px; font-weight: 500; }
-.ours ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.ours li { display: flex; gap: 10px; } .ours li svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
-.ours .btn { margin-top: auto; align-self: flex-start; background: #fff; color: var(--forest-700); }
-.guarantee { margin-top: 20px; padding: 26px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px; }
-.guarantee h3 { font-size: 20px; margin-bottom: 8px; }
-.guarantee p { font-size: 15.5px; color: var(--ink-2); line-height: 1.6; }
-.thresholds { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
+.pricing { padding: 96px 0; background: var(--surface); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.pricing .inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+.vtable { width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 70px -30px rgba(14,19,17,.22), 0 0 0 1px rgba(14,19,17,.06); overflow: hidden; font-size: 16px; text-align: left; }
+.vrow { display: flex; justify-content: space-between; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--hairline); }
+.vrow small { display: block; color: var(--ink-2); font-size: 14.5px; }
+.vrow > b { white-space: nowrap; }
+.vtotal { display: flex; justify-content: space-between; padding: 18px 28px; background: var(--wash); font-size: 18px; }
+.vtotal b { text-decoration: line-through; color: var(--ink-2); }
+.yours { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.yours .p { font-size: clamp(44px, 7vw, 64px); letter-spacing: -0.04em; line-height: 1; color: var(--forest-700); font-weight: 700; }
+.yours .p small { font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: 0; margin-left: 4px; }
+.yours span { font-size: 15px; color: var(--ink-2); max-width: 620px; }
+.thresholds { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; font-size: 14.5px; color: var(--ink-2); text-align: left; }
 .thresholds li::before { content: "· "; color: var(--forest-700); font-weight: 700; }
 
 /* Apply band */
-.apply { background: var(--forest-700); color: #fff; text-align: center; }
+.apply { background: var(--forest-700); color: #fff; text-align: center; padding: 96px 0; }
 .apply-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; max-width: 980px; margin: 0 auto; }
 .apply .eyebrow { color: var(--mint-100); }
 .apply h2 { font-size: clamp(38px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.045em; font-weight: 600; }
@@ -184,6 +161,8 @@ section { padding-block: 96px; }
 .apply .note { font-size: 15px; color: var(--mint-100); }
 
 /* FAQ */
+.faq-sec { padding: 96px 0; }
+.faq-head { text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; margin-bottom: 40px; }
 .faq { max-width: 760px; margin: 0 auto; border-top: 1px solid var(--hairline); }
 .faq details { border-bottom: 1px solid var(--hairline); }
 .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 17px; }
@@ -195,24 +174,22 @@ section { padding-block: 96px; }
 footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 14px; color: var(--ink-3); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
 
-/* Motion: count up and slide (runs once on scroll; off for reduced motion) */
+/* Motion: slide in once on scroll; off for reduced motion */
 .js .slide { opacity: 0; transform: translateX(-40px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .slide.r { transform: translateX(40px); }
 .js .slide.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .slide { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .slide { opacity: 1; transform: none; transition: none; } .w-typing i { animation: none; } }
 
 @media (max-width: 920px) {
   .nav-links a:not(.btn) { display: none; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ways, .price-grid, .guarantee, .results { grid-template-columns: 1fr; gap: 20px; }
-  section { padding-block: 64px; }
+  .part-grid { grid-template-columns: 1fr; gap: 36px; }
+  .part-grid .ui { order: 2; }
+  .part, .pricing, .apply, .faq-sec { padding: 64px 0; }
 }
 @media (max-width: 600px) {
-  .stats, .thresholds { grid-template-columns: 1fr; }
-  .week { grid-template-columns: 1fr 1fr; }
-  .week .rl { grid-column: 1 / -1; padding-bottom: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-  .week .th:first-child { display: none; }
-  .week .rl + div, .week .rl + div + div { border-top: 0; }
-  .stack-row { flex-direction: column; gap: 6px; }
+  .thresholds { grid-template-columns: 1fr; }
+  .vrow { flex-direction: column; gap: 6px; }
+  .ads div { height: 110px; }
 }
 </style>
 </head>
@@ -223,10 +200,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg>Software Sensei</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#offer">The offer</a>
-      <a href="#results">Results</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="#apply">Apply for 2027</a>
+      <a class="btn" href="#apply">Book a call</a>
     </nav>
   </div>
 </header>
@@ -239,13 +215,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h1>Take your tech education company from $40K to <span class="hl">$400K a month.</span></h1>
         <p class="lead">Without taking another sales call. <b>We bring the closers, the ads and the funnel,</b> and we earn most of our fee from cash we've already collected for you.</p>
         <div class="cta-row">
-          <a class="btn" href="#apply">Apply for 2027 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <span class="cta-note">Two partner spots for 2027</span>
+          <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="cta-note">30 minutes with Robert. No pitch deck.</span>
         </div>
       </div>
 
       <div class="portal">
-        <div class="window" role="img" aria-label="Example client portal. Steward, the AI, gives the founder a morning report: 14 calls reviewed overnight, 118,300 dollars collected this month, 18 percent ahead of goal, two new ads to approve, a coaching note for a closer, and an answer to the founder's question. The founder took zero sales calls.">
+        <div class="window" id="dash" role="img" aria-label="Example client portal. Steward, the AI, writes the founder's morning report: 14 calls reviewed overnight, two new ads to approve, a coaching note for a closer, then a new sale that puts the month past its 100,000 dollar goal. The founder took zero sales calls.">
           <div class="w-nav">
             <div class="w-org"><i></i>Cloudpath Academy</div>
             <span class="on">Today</span>
@@ -258,30 +234,28 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="w-main">
             <div class="w-head">Steward · your morning report <span>· Thu, Nov 26</span></div>
             <div class="w-msgs">
-              <div class="w-row"><i class="w-av"></i><div class="w-stack">
-                <span><b>Morning, Dana.</b> I reviewed yesterday's 14 calls overnight. Maria closed 3, Marcus closed 1. You're <b class="w-accent">$18,300 past</b> November's goal with four days left.</span>
-                <div class="w-card">
-                  <b>Two new ads, built from buyers' own words</b>
-                  <div class="w-ad"><span class="w-thumb"></span><span>"My job is next. What do I learn now?" · 0:38</span><span class="w-est">Est. $390/sale</span></div>
-                  <div class="w-ad"><span class="w-thumb t2"></span><span>"The cloud role AI can't replace" · 0:52</span><span class="w-est">Est. $415/sale</span></div>
-                  <div class="w-btns"><span class="go">Approve both</span><span>Edit</span></div>
-                </div>
-                <div class="w-card"><span><b>Coaching · Marcus, 18:40 call</b><br>He skipped the money question and lost control of the close. Coaching note sent; he practises it in today's role-play.</span></div>
-              </div></div>
-              <div class="w-mine">Why did the Friday webinar leads close better?</div>
-              <div class="w-row"><i class="w-av"></i><span>They watched 80% of the replay before booking, so they arrived knowing the price. I've drafted an email pushing this week's leads to the replay first. <span class="w-link">Review draft</span></span></div>
+              <div class="w-row step"><i class="w-av"></i><span><b>Morning, Dana.</b> I reviewed yesterday's 14 calls overnight. Maria closed 3, Marcus closed 1.</span></div>
+              <div class="w-card step">
+                <b>Two new ads, built from buyers' own words</b>
+                <div class="w-ad"><span>"My job is next. What do I learn now?" · 0:38</span><span class="w-est">Est. $390/sale</span></div>
+                <div class="w-ad"><span>"The cloud role AI can't replace" · 0:52</span><span class="w-est">Est. $415/sale</span></div>
+                <div class="w-btns"><span class="go">Approve both</span><span>Edit</span></div>
+              </div>
+              <div class="w-card step"><span><b>Coaching · Marcus, 18:40 call</b><br>He skipped the money question. Coaching note sent; he practises it in today's role-play.</span></div>
+              <div class="w-typing step"><i class="w-av"></i><i></i><i></i><i></i></div>
+              <div class="w-row w-sale step"><i class="w-av"></i><span><b>New sale.</b> Maria just closed Priya R., paid in full. You're past November's goal.</span></div>
             </div>
             <div class="w-compose"><div>Ask Steward anything, or tell it what to do…</div></div>
           </div>
           <div class="w-rail">
             <span class="w-label">Cash collected · Nov</span>
-            <span class="w-big">$118,300</span>
-            <div class="w-bar"><i></i></div>
-            <span style="color: var(--d-muted)">Goal $100,000 · 18% ahead</span>
+            <span class="w-big" id="cash">$105,300</span>
+            <div class="w-bar"><i id="bar"></i></div>
+            <span style="color: var(--ink-3)">Goal $100,000</span>
             <div class="w-kv w-sep"><span>Calls booked</span><b>104</b></div>
-            <div class="w-kv"><span>Closed</span><b>13</b></div>
+            <div class="w-kv"><span>Closed</span><b id="closed">14</b></div>
             <div class="w-kv"><span>Cost per sale</span><b>$402</b></div>
-            <div class="w-kv"><span>Calls you took</span><b class="w-accent">0</b></div>
+            <div class="w-kv"><span>Calls you took</span><b style="color: var(--forest-700)">0</b></div>
             <span class="w-label w-sep">Closers</span>
             <div class="w-kv"><span>Maria</span><b>31%</b></div>
             <div class="w-kv"><span>Marcus</span><b>18%</b></div>
@@ -290,128 +264,105 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
         <span class="caption">Your client portal. Example company and data.</span>
       </div>
-
-      <div class="stats">
-        <div class="card stat slide"><span class="k">Scale</span><span class="v"><span data-count="400" data-prefix="$" data-suffix="K">$400K</span><small>/mo</small></span><p>Where we're taking you, from $40K.</p></div>
-        <div class="card stat slide"><span class="k">Step back</span><span class="v">0 <small>calls</small></span><p>Our closers take them. You approve and watch.</p></div>
-        <div class="card stat slide"><span class="k">Pay for results</span><span class="v">10%</span><p>Of cash collected, plus $3K a month. You fund the ads.</p></div>
-        <div class="card stat slide"><span class="k">Get in early</span><span class="v">2 <small>spots</small></span><p>Partners we'll take on in 2027.</p></div>
-      </div>
     </div>
   </section>
 
-  <section id="offer">
-    <div class="wrap">
-      <div class="sec-head center">
-        <span class="eyebrow">The offer</span>
-        <h2 class="h2">Everything it takes to sell your program, <span class="hl">built and run for you.</span></h2>
+  <div id="offer">
+    <section class="part">
+      <div class="wrap part-grid">
+        <div class="part-text slide">
+          <span class="eyebrow">Part 1 · The Demand Engine</span>
+          <h2 class="h2">A calendar full of <span class="hl">qualified buyers</span>, every week.</h2>
+          <span class="value">Value: $18,000/mo</span>
+          <p>You don't need more leads. You need buyers: people who've seen the price, understood the program, and booked because they can pay. Meta ads are the main engine. We write every ad from your buyers' own words, test new creative every week, and put money only behind what pays back.</p>
+          <p>Then we work the audience you already have. Broadcasts to your list and your organic content bring back the people who almost bought. The result is a predictable, scalable source of qualified calls, not a good month followed by a dry one.</p>
+        </div>
+        <div class="ui slide r" aria-label="Example: this week's ad creative and booked calls">
+          <div class="ui-head"><b>Creative this week</b><span>3 new · 1 scaling</span></div>
+          <div class="ads">
+            <div class="ad a1"><div>"My job is next. What do I learn now?"</div><span>Scaling · $41/call</span></div>
+            <div class="ad a2"><div>"The cloud role AI can't replace"</div><span>Testing · $58/call</span></div>
+            <div class="ad a3"><div>"From help desk to $120K in security"</div><span>Paused</span></div>
+          </div>
+          <div class="week">
+            <b style="font-size: 13px">Booked this week</b>
+            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i></i><i></i><i class="l"></i><i></i><i class="l"></i></div>
+            <span class="ex">Sources: Meta ads · list broadcast · YouTube. Example data.</span>
+          </div>
+        </div>
       </div>
-      <div class="stack slide">
-        <div class="stack-row"><span><b>The Demand Engine.</b> <span>Ads written from your buyers' own words, tested daily, scaled on what wins.</span></span><b>$8,000/mo</b></div>
-        <div class="stack-row"><span><b>The Pre-Sell Funnel.</b> <span>Page, video and emails that do the selling before the call.</span></span><b>$10,000/mo</b></div>
-        <div class="stack-row"><span><b>The Closer Bench.</b> <span>Top-tier, high-EQ closers, recruited and trained on your best calls.</span></span><b>$6,000/mo</b></div>
-        <div class="stack-row"><span><b>The Sales Floor.</b> <span>Daily management. Every call reviewed and coached the same day.</span></span><b>$10,000/mo</b></div>
-        <div class="stack-row"><span><b>The Morning Report.</b> <span>Your portal: cash, pipeline and approvals in ten minutes a day.</span></span><b>Included</b></div>
-        <div class="stack-total"><span>Total value, built in-house</span><b>$34,000+/mo</b></div>
-        <div class="stack-price"><span style="font-size:18px;font-weight:600">Your price</span><b>$3,000/mo <small>+ 10% of cash collected</small></b></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section style="padding-top: 0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Why it's different</span>
-        <h2 class="h2">Agencies sell you leads. <span class="hl">We hand you cash.</span></h2>
+    <section class="part">
+      <div class="wrap part-grid">
+        <div class="ui slide" aria-label="Example: your closing team and today's coaching">
+          <div class="ui-head"><b>Your closing team</b><span>Calendars 94% full</span></div>
+          <div class="closer"><span class="face"></span><span class="who"><b>Maria</b><small>8 calls today</small></span><b style="color: var(--forest-700)">31% close</b></div>
+          <div class="closer"><span class="face"></span><span class="who"><b>Marcus</b><small>7 calls today</small></span><b>18% close</b></div>
+          <div class="closer"><span class="face"></span><span class="who"><b>Dev</b><small>Ramping on your recorded calls</small></span><span class="ex">Week 2</span></div>
+          <div class="coach"><b>Coached today · Marcus, 18:40 call</b><span>Skipped the money question. Practising it in this morning's role-play.</span></div>
+          <span class="ex">Example data.</span>
+        </div>
+        <div class="part-text slide r">
+          <span class="eyebrow">Part 2 · The Closer Bench</span>
+          <h2 class="h2">An elite sales team with <span class="hl">packed calendars</span>. You never manage it.</h2>
+          <span class="value">Value: $16,000/mo</span>
+          <p>Top-tier, high-EQ closers who only earn when they close. We recruit them, train them on your best calls, and keep their calendars full. They represent your brand on every call, and you never take one yourself.</p>
+          <p>Then we keep them sharp. Every call is reviewed and coached the same day, and anyone who slips gets coached up or replaced. You don't herd cats, chase reps or worry about staffing. You just watch the cash come in.</p>
+        </div>
       </div>
-      <div class="ways">
-        <div class="card way slide">
-          <span class="lbl">A typical agency</span>
-          <ul>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Generic copy that raises your cost per sale</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Leads dumped on your calendar, qualified or not</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You find, train and manage the closers</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Paid a big retainer, win or lose</li>
+    </section>
+
+    <section class="part">
+      <div class="wrap part-grid">
+        <div class="part-text slide">
+          <span class="eyebrow">Part 3 · The Portal</span>
+          <h2 class="h2">Ten minutes a day. <span class="hl">That's your whole job.</span></h2>
+          <span class="value">Value: $5,000/mo</span>
+          <p>Everything runs through one portal. Every morning Steward, our AI, tells you what happened overnight, what's working and what needs your OK. Approve an ad with one tap. Ask a question and get the answer with the numbers behind it.</p>
+          <p>No status meetings, no spreadsheets, no chasing anyone for an update. You stay in control of your brand, and you get your days back for the work only you can do.</p>
+        </div>
+        <div class="ui rep slide r" aria-label="Example: the morning report with approvals">
+          <div class="rep-head"><b>Morning report · Thu</b><span>2 need your OK</span></div>
+          <div class="rep-body">
+            <div class="w-row"><i class="w-av" style="width:24px;height:24px"></i><span><b>Morning, Dana.</b> 14 calls reviewed overnight. You're $18,300 past November's goal.</span></div>
+            <div class="appr"><span>New ad: "My job is next…"</span><span>Approve</span></div>
+            <div class="appr"><span>Broadcast: "Webinar replay, 48 hours"</span><span>Approve</span></div>
+            <div class="ask">Which ad brought Friday's sales?</div>
+            <div class="w-row"><i class="w-av" style="width:24px;height:24px"></i><span>"My job is next": 4 of 5. I've moved budget to it.</span></div>
+            <span class="ex">Example data.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="inner">
+        <span class="eyebrow">Everything you get</span>
+        <h2 class="h2">Here's what it would cost <span class="hl">to build it yourself.</span></h2>
+        <div class="vtable slide">
+          <div class="vrow"><span><b>The Demand Engine</b><small>Meta ads, email broadcasts and organic, written and run for you</small></span><b>$18,000/mo</b></div>
+          <div class="vrow"><span><b>The Closer Bench</b><small>Elite commission-only closers, recruited, trained and managed</small></span><b>$16,000/mo</b></div>
+          <div class="vrow"><span><b>The Portal</b><small>Morning reports, one-tap approvals, answers on demand</small></span><b>$5,000/mo</b></div>
+          <div class="vtotal"><span>Total value</span><b>$39,000/mo</b></div>
+        </div>
+        <div class="yours">
+          <span>Your price</span>
+          <span class="p">$3,000<small>/mo + 10% of cash collected</small></span>
+          <span>You fund the ads directly, with no markup. Your closers earn 10% of the cash they collect.</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:center;max-width:760px">
+          <b>The guarantee</b>
+          <span style="font-size:15.5px;color:var(--ink-2)">Meet every threshold, and if we haven't added $100K a month by day 90, the $3,000 stops and we keep working on commission until we get there.</span>
+          <ul class="thresholds">
+            <li>$5K+ program with documented results and testimonials</li><li>20+ sales already closed on calls</li>
+            <li>A strong organic presence: YouTube, a list or a community</li><li>$15K+/mo in ad spend for the 90 days</li>
+            <li>New students onboarded within 48 hours</li><li>Ads and pages approved within 24 hours</li>
           </ul>
         </div>
-        <div class="way gm slide">
-          <span class="lbl">The Growth Machine</span>
-          <ul>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Copy and media buying that pull a low, cash-flowing cost per sale</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A ready-to-buy pipeline: buyers who know the price and have the money</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>We bring top-tier, high-EQ closers, and keep them sharp</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Most of our fee comes from cash we've already collected for you</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top: 0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Your week</span>
-        <h2 class="h2">Fire yourself from sales. <span class="hl">Grow to $400K a month.</span></h2>
-      </div>
-      <div class="card week slide">
-        <div class="th"></div><div class="th">Your week now</div><div class="th gm">With the Growth Machine</div>
-        <div class="rl">Buyers</div><div class="now">Post and hope the algorithm likes it</div><div class="gm">A pipeline of buyers who can pay, every day</div>
-        <div class="rl">Sales calls</div><div class="now">You take them, between everything else</div><div class="gm">Our closers take every one</div>
-        <div class="rl">Coaching</div><div class="now">Nobody reviews the calls</div><div class="gm">Every call reviewed and coached the same day</div>
-        <div class="rl">Your time</div><div class="now">Stuck in the calendar</div><div class="gm">Ten minutes a day approving. The rest is yours</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="results" style="padding-top: 0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Results</span>
-        <h2 class="h2">What this looks like <span class="hl">in the numbers.</span></h2>
-      </div>
-      <div class="results">
-        <div class="card result slide"><span class="lbl">IT training company · US launch</span><span class="num" data-count="363463" data-prefix="$">$363,463</span><p>Revenue in the first 90 days, from $28,000 in ad spend.</p></div>
-        <div class="card result slide"><span class="lbl">E-learning company · sales team</span><span class="num" data-count="33440" data-prefix="+$" data-suffix="/mo">+$33,440/mo</span><p>Close rate from 14% to 22% with no extra leads. Scripts, pre-call content, follow-up.</p></div>
-        <div class="card result slide"><span class="lbl">Paid acquisition</span><span class="num">$21 → $4.57</span><p>Cost per lead, down 78%.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" style="padding-top: 0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Pricing and guarantee</span>
-        <h2 class="h2">$34,000 a month to build this yourself. <span class="hl">$3,000 to have us run it.</span></h2>
-        <p class="lead"><b style="color:var(--ink)">Plus 10% of the cash we collect, and if we miss in 90 days, even the $3,000 stops.</b></p>
-      </div>
-      <div class="price-grid">
-        <div class="card inhouse slide">
-          <span class="lbl">Build it in-house</span>
-          <div class="kv"><span>Media buyer</span><span>~$8,000/mo</span></div>
-          <div class="kv"><span>Direct-response copywriter</span><span>~$10,000/mo</span></div>
-          <div class="kv"><span>Sales manager</span><span>~$10,000/mo</span></div>
-          <div class="kv"><span>Closer recruiting and training</span><span>~$6,000/mo</span></div>
-          <div class="kv tot"><b>Before a single sale</b><b>$34,000+</b></div>
-        </div>
-        <div class="ours slide">
-          <span class="lbl">The Growth Machine</span>
-          <span class="price">$3,000<small> /month + 10% of cash collected</small></span>
-          <ul>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A 90-day sprint to your first $100K month</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Demand Engine, Pre-Sell Funnel, Closer Bench, Sales Floor and Morning Report</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You fund ads directly, no markup ($15K+/mo recommended)</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Closers paid 10% of the cash they collect</li>
-          </ul>
-          <a class="btn" href="#apply">Apply for 2027 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
-      </div>
-      <div class="card guarantee slide">
-        <div><h3>The guarantee</h3><p>Meet every threshold, and if we haven't added $100K a month by day 90, the retainer stops and we keep working on commission until we get there.</p></div>
-        <ul class="thresholds">
-          <li>$5K+ program with documented results and testimonials</li><li>20+ sales already closed on calls</li>
-          <li>A strong organic presence: YouTube, a list or a community</li><li>$15K+/mo in ad spend for the 90 days</li>
-          <li>New students onboarded within 48 hours</li><li>Ads and pages approved within 24 hours</li>
-        </ul>
+        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
@@ -419,10 +370,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="apply" id="apply">
     <div class="wrap">
       <div class="apply-inner">
-        <span class="eyebrow">Applications for 2027 · two spots</span>
-        <h2>Apply now, or be the closer for another year.</h2>
+        <span class="eyebrow">Book your call</span>
+        <h2>Book the call, or be the closer for another year.</h2>
         <div class="qualify">
-          <b>You qualify if</b>
+          <b>This is for you if</b>
           <ul>
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You sell a tech or career education program at $5,000+</li>
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You've closed 20+ sales on calls, with results you can prove</li>
@@ -430,15 +381,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You'll fund $15,000+/mo in ads to get to $400K a month</li>
           </ul>
         </div>
-        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">I qualify. Apply for 2027 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="note">Six questions. Reviewed personally. Reply within two business days.</p>
+        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="note">30 minutes with Robert. If it's not a fit, you'll hear it on the call.</p>
       </div>
     </div>
   </section>
 
-  <section id="faq">
+  <section class="faq-sec" id="faq">
     <div class="wrap">
-      <div class="sec-head center">
+      <div class="faq-head">
         <span class="eyebrow">FAQ</span>
         <h2 class="h2">The questions you're too polite to ask.</h2>
       </div>
@@ -472,7 +423,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 })();
 </script>
 <script>
-(function () { // keep the portal mockup at desktop layout; scale it to fit narrow screens
+(function () { // keep the portal at desktop layout; scale it to fit narrow screens
   var w = document.querySelector('.portal .window'); if (!w) return;
   var box = document.createElement('div'); box.className = 'window-fit';
   w.parentNode.insertBefore(box, w); box.appendChild(w);
@@ -489,27 +440,43 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 })();
 </script>
 <script>
-(function () { // motion: slide in once on scroll; count numbers up. Off for reduced motion.
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('js');
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function count(el) {
-    var end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = null;
-    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + fmt(end * e) + suf; if (p < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
+(function () { // motion: sections slide in; the morning report writes itself once. Off for reduced motion.
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var t = document.querySelector('.w-typing'); if (t) t.style.display = 'none'; return;
   }
+  document.documentElement.classList.add('js');
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var el = e.target, sib = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.style.transitionDelay = (Math.max(0, sib) * 0.12) + 's';
-      el.classList.add('in');
-      el.querySelectorAll('[data-count]').forEach(count);
-      io.unobserve(el);
+      e.target.classList.add('in'); io.unobserve(e.target);
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.slide').forEach(function (el) { io.observe(el); });
+
+  var dash = document.getElementById('dash'); if (!dash) return;
+  dash.classList.add('js-dash');
+  var steps = dash.querySelectorAll('.step'), cash = document.getElementById('cash'), bar = document.getElementById('bar'), closed = document.getElementById('closed');
+  var START = 96800, END = 105300;
+  cash.textContent = '$' + START.toLocaleString('en-US'); bar.style.width = '97%'; closed.textContent = '13';
+  function show(i) { steps[i].classList.add('show'); }
+  function hide(i) { steps[i].classList.remove('show'); steps[i].style.display = 'none'; }
+  function countUp() {
+    var t0 = null;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
+      var v = Math.round(START + (END - START) * e); cash.textContent = '$' + v.toLocaleString('en-US');
+      bar.style.width = Math.min(100, v / 1000) + '%'; if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step); closed.textContent = '14';
+  }
+  var started = false;
+  var dio = new IntersectionObserver(function (es) {
+    if (started || !es[0].isIntersecting) return; started = true; dio.disconnect();
+    setTimeout(function () { show(0); }, 400);
+    setTimeout(function () { show(1); }, 1600);
+    setTimeout(function () { show(2); }, 2800);
+    setTimeout(function () { show(3); }, 3900);
+    setTimeout(function () { hide(3); show(4); countUp(); }, 5600);
+  }, { threshold: 0.35 });
+  dio.observe(dash);
 })();
 </script>
 </body>
