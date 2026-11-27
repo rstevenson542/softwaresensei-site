@@ -56,7 +56,7 @@ p { margin: 0; }
 /* Hero */
 .hero { padding: 72px 0 96px; text-align: center; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 980px; margin: 0 auto; }
-.hero h1 { font-size: clamp(38px, 6.4vw, 70px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
+.hero h1 { max-width: 1000px; font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
 .hero .lead { max-width: 700px; font-size: 20px; line-height: 1.55; color: var(--ink-2); }
 .hero .lead b { color: var(--ink); font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; }
@@ -153,6 +153,13 @@ p { margin: 0; }
 .chips a:hover { box-shadow: 0 0 0 1px var(--forest-500); }
 .chips i { width: 8px; height: 8px; border-radius: 50%; display: block; }
 
+.eyebrow.tag { display: flex; align-items: center; gap: 10px; }
+.tbub { width: 32px; height: 32px; border-radius: 10px; background: var(--forest-700); color: #fff; display: flex; align-items: center; justify-content: center; }
+.tbub .ico { width: 17px; height: 17px; stroke-width: 2; }
+.dfy { padding-bottom: 40px !important; }
+.dfy + #offer #p1 { padding-top: 64px; }
+.steps a { color: inherit; text-decoration: none; }
+
 /* Parts */
 .part { padding: 96px 0; }
 #p2 { background: var(--surface); }
@@ -171,6 +178,7 @@ p { margin: 0; }
 .toast { position: absolute; right: 22px; bottom: -18px; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 14px; font-size: 13px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; pointer-events: none; }
 .toast.top { bottom: auto; top: -18px; }
 .toast.on { opacity: 1; transform: none; }
+#calToast { transition-duration: .25s; }
 .toast b { color: #7fe0b6; }
 
 /* Part 1: closer lanes */
@@ -240,8 +248,17 @@ p { margin: 0; }
 .vrow { display: flex; justify-content: space-between; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--hairline); }
 .vrow small { display: block; color: var(--ink-2); font-size: 14.5px; }
 .vrow > b { white-space: nowrap; }
+.vgrp { padding: 20px 28px; border-bottom: 1px solid var(--hairline); }
+.vhead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.vhead b { font-size: 17px; } .vhead > b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vhead small { display: block; font-size: 13px; color: var(--ink-3); font-weight: 500; }
+.roles { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; font-size: 14px; color: var(--ink-3); }
+.roles li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted #e2e0da; padding-bottom: 5px; }
+.roles li span:last-child { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.vnote { font-size: 13px; color: var(--ink-3); margin-top: -16px; }
 .vtotal { display: flex; justify-content: space-between; padding: 18px 28px; background: var(--wash); font-size: 18px; }
-.vtotal b { text-decoration: line-through; color: var(--ink-2); }
+.vtotal b { text-decoration: line-through; color: var(--ink-2); font-size: 22px; }
+@media (max-width: 600px) { .roles { grid-template-columns: 1fr; } }
 .yours { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .yours .p { font-size: clamp(44px, 7vw, 64px); letter-spacing: -0.04em; line-height: 1; color: var(--forest-700); font-weight: 700; }
 .yours .p small { font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: 0; margin-left: 4px; }
@@ -251,17 +268,14 @@ p { margin: 0; }
 .why b { color: var(--forest-700); }
 .allin { font-size: 14px; color: var(--ink-3); max-width: 640px; }
 
-/* Guarantee: a signed certificate on the light page */
-.guarantee { padding: 104px 0; background: var(--paper); }
-.cert { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 22px; box-shadow: 0 40px 80px -44px rgba(14,19,17,.35), 0 0 0 1px rgba(14,19,17,.06); padding: 14px; }
-.cert-in { border: 1.5px solid var(--mint-200); border-radius: 14px; padding: 48px 56px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 40px; align-items: start; }
-.seal { width: 120px; height: 120px; border-radius: 50%; background: var(--forest-700); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--mint-100); }
-.seal b { font-size: 32px; line-height: 1; } .seal span { font-size: 10.5px; letter-spacing: .1em; font-weight: 600; }
-.cert-body { display: flex; flex-direction: column; gap: 18px; }
-.cert-body h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.07; letter-spacing: -0.03em; font-weight: 600; }
-.cert-body p { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
-.sig { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
-.sig .sign { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 34px; color: var(--forest-700); border-bottom: 1px solid var(--ink); align-self: flex-start; padding: 0 40px 0 2px; line-height: 1.2; }
+/* Guarantee: sits under the price, as a signed seal card */
+.gcard { width: 100%; text-align: left; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 26px; align-items: center; background: #fff; border-radius: 18px; padding: 24px 28px; box-shadow: 0 0 0 1.5px var(--mint-200), 0 24px 50px -36px rgba(14,19,17,.35); }
+.seal { width: 96px; height: 96px; border-radius: 50%; background: var(--forest-700); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 7px var(--mint-100); }
+.seal b { font-size: 26px; line-height: 1; } .seal span { font-size: 9px; letter-spacing: .1em; font-weight: 600; }
+.gbody { display: flex; flex-direction: column; gap: 8px; }
+.gline { font-size: 19px; line-height: 1.4; letter-spacing: -0.01em; }
+.gfine { font-size: 13.5px; color: var(--ink-3); line-height: 1.55; }
+.sign { font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive; font-size: 28px; color: var(--forest-700); line-height: 1.1; margin-top: 2px; }
 
 /* Booking band */
 .apply { background: var(--forest-700); color: #fff; text-align: center; padding: 96px 0; }
@@ -270,8 +284,13 @@ p { margin: 0; }
 .apply h2 { font-size: clamp(38px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.045em; font-weight: 600; }
 .qualify { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 26px 32px; display: flex; flex-direction: column; gap: 14px; text-align: left; width: min(640px, 100%); }
 .qualify b { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--mint-100); }
-.qualify ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.45; }
+.qualify ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16.5px; line-height: 1.45; }
 .qualify li { display: flex; gap: 10px; } .qualify li svg { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--mint-100); }
+.fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 900px; }
+.fit .qualify { width: auto; }
+.qualify.not { background: rgba(0,0,0,.14); border-color: rgba(255,255,255,.1); }
+.qualify.not li svg { color: #f2a99c; }
+@media (max-width: 760px) { .fit { grid-template-columns: 1fr; } }
 .apply .btn { background: #fff; color: var(--forest-700); padding: 16px 28px; font-size: 18px; }
 .apply .note { font-size: 15px; color: var(--mint-100); }
 .apply .scarce { font-size: 18px; color: var(--mint-100); max-width: 640px; }
@@ -313,8 +332,8 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   .quotes, .steps { grid-template-columns: 1fr; gap: 32px; }
   .flow-line { display: none; }
   .x-terms3 { grid-template-columns: 1fr 1fr; }
-  .part, .ninety, .pricing, .apply, .faq-sec, .familiar, .dfy, .guarantee { padding: 64px 0; }
-  .cert-in { grid-template-columns: 1fr; padding: 32px 26px; gap: 24px; }
+  .part, .ninety, .pricing, .apply, .faq-sec, .familiar, .dfy { padding: 64px 0; }
+  .gcard { grid-template-columns: 1fr; justify-items: start; }
 }
 @media (max-width: 600px) {
   .x-terms3 { grid-template-columns: 1fr; }
@@ -358,8 +377,8 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
     <div class="wrap">
       <div class="hero-inner">
         <span class="eyebrow">For tech education founders already doing $40K+ a month</span>
-        <h1>Take your tech education company from $40K to <span class="hl">$400K a month.</span></h1>
-        <p class="lead"><b>We run it for you.</b> Our ads fill your calendar with buyers who can pay. Our closers turn them into cash. You approve the work in ten minutes a day. No software to learn. No one to hire.</p>
+        <h1>We help tech education companies scale from $40K to <span class="hl">$400K a month</span>, without the founder taking another sales call.</h1>
+        <p class="lead"><b>Steward is your marketing and sales department, done for you.</b> Our ads fill your calendar with buyers who can pay. Our closers turn them into cash. You approve the work in ten minutes a day. No software to learn. No one to hire.</p>
         <div class="cta-row">
           <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <span class="cta-note">Leave with a 90-day plan for your program,<br>whether you hire us or not.</span>
@@ -437,15 +456,10 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
       <div class="flow">
         <div class="flow-line" aria-hidden="true"><span class="pulse"></span><span class="pulse p2"></span></div>
         <div class="steps">
-          <div><span class="bubble"><svg class="ico"><use href="#i-cal"/></svg></span><b>We fill your calendar</b><span>Ads, broadcasts and organic bring qualified buyers who can pay.</span></div>
-          <div><span class="bubble"><svg class="ico"><use href="#i-phone"/></svg></span><b>Our closers close</b><span>An elite, commission-only team takes every call, coached daily.</span></div>
-          <div><span class="bubble"><svg class="ico"><use href="#i-check"/></svg></span><b>You approve, in ten minutes</b><span>One morning report. One tap per decision. Cash in your account.</span></div>
+          <div><a href="#p1" class="bubble" aria-label="See Part 1"><svg class="ico"><use href="#i-cal"/></svg></a><b>We fill your calendar</b><span>Ads, broadcasts and organic bring qualified buyers who can pay.</span></div>
+          <div><a href="#p2" class="bubble" aria-label="See Part 2"><svg class="ico"><use href="#i-phone"/></svg></a><b>Our closers close</b><span>An elite, commission-only team takes every call, coached daily.</span></div>
+          <div><a href="#p3" class="bubble" aria-label="See Part 3"><svg class="ico"><use href="#i-check"/></svg></a><b>You approve, in ten minutes</b><span>One morning report. One tap per decision. Cash in your account.</span></div>
         </div>
-      </div>
-      <div class="inside">
-        <span class="eyebrow">Inside Steward</span>
-        <h3>Three parts. All run for you.</h3>
-        <div class="chips"><a href="#p1"><i style="background:var(--forest-700)"></i>The Demand Engine</a><a href="#p2"><i style="background:var(--forest-500)"></i>The Closer Bench</a><a href="#p3"><i style="background:var(--sage)"></i>The Portal</a></div>
       </div>
     </div>
   </section>
@@ -454,9 +468,9 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
     <section class="part" id="p1">
       <div class="wrap part-grid">
         <div class="part-text slide">
-          <span class="eyebrow">Part 1 · The Demand Engine</span>
+          <span class="eyebrow tag"><span class="tbub"><svg class="ico"><use href="#i-cal"/></svg></span>Part 1 · The Demand Engine</span>
           <h2>A calendar full of <span class="hl">buyers who can pay</span>. Every single week.</h2>
-          <span class="value">Cost to build in-house: $18,000/mo</span>
+          <span class="value">Cost to build in-house: $43,100/mo</span>
           <p>You don't need more leads. You need buyers: people who've seen the price, understood the program, and booked because they can pay. Meta ads are the main engine. We write every ad from your buyers' own words, test new creative every week, and put money only behind what pays back.</p>
           <p>Then we work the audience you already have. Broadcasts to your list and your organic content bring back the people who almost bought. The result is a predictable, scalable source of qualified calls, not a good month followed by a dry one.</p>
           <p class="money">More qualified calls from the same budget is the cheapest growth you will ever buy.</p>
@@ -473,7 +487,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
             <div class="slots" data-c="f3"></div><div class="slots" data-c="f3"></div><div class="slots" data-c="f3"></div><div class="slots" data-c="f3"></div><div class="slots" data-c="f3"></div>
           </div>
           <span class="ex">Example data. Each block is a qualified sales call.</span>
-          <div class="toast" id="calToast"><b>New call booked</b> · Thu 2:30 · from Meta ad "My job is next"</div>
+          <div class="toast" id="calToast"><b>New call booked</b> · <span id="calMsg">Thu 2:30 · from Meta ad</span></div>
         </div>
       </div>
     </section>
@@ -493,9 +507,9 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <div class="toast top" id="lbToast"><b>Sale · +$8,500</b> · Maria closed Priya R., paid in full</div>
         </div>
         <div class="part-text slide r">
-          <span class="eyebrow">Part 2 · The Closer Bench</span>
+          <span class="eyebrow tag"><span class="tbub"><svg class="ico"><use href="#i-phone"/></svg></span>Part 2 · The Closer Bench</span>
           <h2>Closers who sell like you. <span class="hl">Managed by us.</span> Paid only when they close.</h2>
-          <span class="value">Cost to build in-house: $16,000/mo</span>
+          <span class="value">Cost to build in-house: $32,800/mo</span>
           <p>Top-tier, high-EQ closers who only earn when they close. We recruit them, train them on your best calls, and keep their calendars full. They represent your brand on every call, and you never take one yourself.</p>
           <p>Then we keep them sharp. Every call is reviewed and coached the same day, and anyone who slips gets coached up or replaced. You don't herd cats, chase reps or worry about staffing.</p>
           <p class="money">Commission-only means every closer pays for themselves before they cost you a dollar.</p>
@@ -506,9 +520,9 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
     <section class="part" id="p3">
       <div class="wrap part-grid">
         <div class="part-text slide">
-          <span class="eyebrow">Part 3 · The Portal</span>
+          <span class="eyebrow tag"><span class="tbub"><svg class="ico"><use href="#i-check"/></svg></span>Part 3 · The Portal</span>
           <h2>Get out of the weeds. <span class="hl">Sit in the CEO seat.</span></h2>
-          <span class="value">Cost to build in-house: $5,000/mo</span>
+          <span class="value">Cost to build in-house: $8,900/mo</span>
           <p>Ten minutes a day is all it takes. Every morning Steward tells you what happened overnight and puts every decision in one queue. Approve an ad, a broadcast or a new closer with one tap. Ask anything and get the answer with the numbers behind it.</p>
           <p>No status meetings, no spreadsheets, no chasing anyone. You lead the company, protect the brand and build what's next, while the machine runs.</p>
           <p class="money">Your hours go back to the work only you can do: the program, the content, the partnerships.</p>
@@ -571,15 +585,28 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
       <div class="inner">
         <h2 class="h2">Here's what it would cost <span class="hl">to build it yourself.</span></h2>
         <div class="vtable slide">
-          <div class="vrow"><span><b>The Demand Engine</b><small>Meta ads, email broadcasts and organic, written and run for you</small></span><b>$18,000/mo</b></div>
-          <div class="vrow"><span><b>The Closer Bench</b><small>Elite commission-only closers, recruited, trained and managed</small></span><b>$16,000/mo</b></div>
-          <div class="vrow"><span><b>The Portal</b><small>Morning reports, one-tap approvals, answers on demand</small></span><b>$5,000/mo</b></div>
-          <div class="vtotal"><span>Total value</span><b>$39,000/mo</b></div>
+          <div class="vgrp"><div class="vhead"><span><b>The Demand Engine</b><small>Your marketing team</small></span><b>$43,100/mo</b></div>
+            <ul class="roles"><li><span>Media buyer</span><span>$9,000</span></li><li><span>Senior direct-response copywriter</span><span>$11,000</span></li><li><span>Video editor</span><span>$6,500</span></li><li><span>Funnel builder</span><span>$8,500</span></li><li><span>Email marketer</span><span>$7,500</span></li><li><span>ClickFunnels, Adobe Premiere, analytics</span><span>$600</span></li></ul></div>
+          <div class="vgrp"><div class="vhead"><span><b>The Closer Bench</b><small>Your sales team</small></span><b>$32,800/mo</b></div>
+            <ul class="roles"><li><span>Sales manager</span><span>$15,000</span></li><li><span>Sales trainer and coach</span><span>$9,500</span></li><li><span>Recruiter</span><span>$7,500</span></li><li><span>CRM, call recording, dialer</span><span>$800</span></li></ul></div>
+          <div class="vgrp"><div class="vhead"><span><b>The Portal</b><small>Your operations</small></span><b>$8,900/mo</b></div>
+            <ul class="roles"><li><span>Sales-ops analyst</span><span>$8,500</span></li><li><span>Dashboards, reporting, automation</span><span>$400</span></li></ul></div>
+          <div class="vtotal"><span>To build it yourself</span><b>$84,800/mo</b></div>
         </div>
+        <p class="vnote">Typical US full-time salaries plus payroll taxes and benefits. Before recruiting time, management time and turnover.</p>
         <div class="yours">
           <span>Your price</span>
           <span class="p">$3,000<small>/month</small></span>
           <span>Plus 10% of the cash from sales we bring in.</span>
+        </div>
+        <div class="gcard slide">
+          <div class="seal"><b>90</b><span>DAY</span><span>GUARANTEE</span></div>
+          <div class="gbody">
+            <span class="eyebrow">Backed by the $100K-or-No-Retainer Guarantee</span>
+            <b class="gline">If we don't add $100K a month in 90 days, your $3,000 retainer stops. We keep working on commission alone until we get there.</b>
+            <span class="gfine">Holds when you hold up your end: an $8K+ program with strong student results, 20+ sales already closed on calls, $15K+/mo in ads for the 90 days, students onboarded within 48 hours, approvals within 24.</span>
+            <span class="sign">Robert Stevenson</span>
+          </div>
         </div>
         <div class="why"><b>Why so low?</b> Because most of what we earn comes from the 10%. We only win when you do.</div>
         <p class="allin">All in: $3,000 a month, 10% to us and 10% to your closers on the cash they bring in, plus your ad spend, paid straight to Meta. No markups, no hidden fees.</p>
@@ -588,21 +615,6 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
     </div>
   </section>
 
-  <section class="guarantee">
-    <div class="wrap">
-      <div class="cert slide">
-        <div class="cert-in">
-          <div class="seal"><b>90</b><span>DAY</span><span>GUARANTEE</span></div>
-          <div class="cert-body">
-            <span class="eyebrow">The $100K-or-No-Retainer Guarantee</span>
-            <h2>If we don't add $100K a month in 90 days, your retainer stops.</h2>
-            <p>No more $3,000 a month. We keep working on commission alone until we get there. It holds when you hold up your end: a $5K+ program with proven results, 20+ sales already closed on calls, a real organic presence, $15K+ a month in ads for the 90 days, students onboarded within 48 hours and approvals within 24.</p>
-            <div class="sig"><span class="sign">Robert Stevenson</span><span>Robert Stevenson, Founder, Software Sensei</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="apply" id="apply">
     <div class="wrap">
@@ -610,14 +622,18 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
         <span class="eyebrow">Book your Growth Plan call</span>
         <h2>Book the call, or be the closer for another year.</h2>
         <p class="scarce">We take on a handful of programs at a time, because each one gets its own closing team.</p>
-        <div class="qualify">
-          <b>This is for you if</b>
-          <ul>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You sell a tech or career education program at $5,000+</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You've closed 20+ sales on calls, with results you can prove</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Content or word of mouth already brings you buyers</li>
+        <div class="fit">
+          <div class="qualify"><b>This is for you if</b><ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You sell a tech or career education program at $8,000+</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You have strong student results to point to</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You've closed 20+ sales on calls</li>
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You'll fund $15,000+/mo in ads to get to $400K a month</li>
-          </ul>
+          </ul></div>
+          <div class="qualify not"><b>This is not for you if</b><ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Your program is priced under $8,000. Our closers can't build a career on it, and you'd never get the best ones.</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You can't onboard 2–3 new students a day</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You don't yet have strong student results to point to</li>
+          </ul></div>
         </div>
         <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="note">30 minutes with Robert. You leave with a 90-day plan for your program, whether you hire us or not.</p>
@@ -639,7 +655,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
         <details><summary>What do I own?</summary><p>Your ad account, pages, email list, the content we create and your closers' agreements. The Steward system itself, its AI, playbooks and coaching, stays with us. You see and steer its work through your portal.</p></details>
         <details><summary>How much should I budget for ads?</summary><p>At least $15,000 a month for the 90 days. The first month finds what works; months two and three scale it.</p></details>
         <details><summary>Why does AI matter here?</summary><p>It does the work agencies charge headcount for: writing and testing ads daily, reviewing every call, reporting every morning. That's how one small team runs your whole growth engine for less than one hire.</p></details>
-        <details><summary>What if my offer isn't converting yet?</summary><p>Then we'll tell you on the first call, before you spend anything. We only start with programs that have already closed at least 20 sales on calls.</p></details>
+        <details><summary>What if my offer isn't converting yet?</summary><p>Then we'll tell you on the first call, before you spend anything. We only start with programs priced at $8,000 or more that have already closed at least 20 sales on calls.</p></details>
         <details><summary>Why only tech and career education?</summary><p>It's where our results are: IT training, cybersecurity, coding and AI upskilling. We know these buyers, their objections and what makes them enrol.</p></details>
       </div>
     </div>
@@ -755,12 +771,14 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   order = order.slice(0, startFilled).concat(order.slice(startFilled).sort(function (a, b) { return (a * 7) % 11 - (b * 7) % 11; }));
   function fill(n, mark) { cells.forEach(function (c) { c.el.className = ''; }); for (var j = 0; j < n; j++) { var c = cells[order[j]]; c.el.className = c.c + (mark && j === n - 1 ? ' new' : ''); } $('fillpct').textContent = Math.round(n / 60 * 100) + '%'; }
   demo(lanes, {
-    period: 16000,
+    period: 20000,
     reset: function () { fill(startFilled); $('calToast').classList.remove('on'); },
+    // one alert per booking
     end: function () { fill(order.length); },
     play: function (later) {
-      for (var n = startFilled + 1; n <= order.length; n++) later(function (k) { return function () { fill(k, true); if (k === order.length - 2) $('calToast').classList.add('on'); }; }(n), (n - startFilled) * 650);
-      later(function () { $('calToast').classList.remove('on'); }, (order.length - startFilled) * 650 + 3500);
+      var src = ['from Meta ad', 'from list broadcast', 'from YouTube', 'from Meta ad', 'from a referral', 'from Meta ad'], days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], hrs = ['9:30', '11:00', '1:00', '2:30', '4:00'];
+      for (var n = startFilled + 1; n <= order.length; n++) later(function (k) { return function () { fill(k, true); var t = $('calToast'); t.classList.remove('on'); void t.offsetWidth; $('calMsg').textContent = days[(order[k - 1] >> 2) % 5] + ' ' + hrs[k % 5] + ' · ' + src[k % src.length]; t.classList.add('on'); }; }(n), 600 + (n - startFilled - 1) * 1100);
+      later(function () { $('calToast').classList.remove('on'); }, 600 + (order.length - startFilled) * 1100 + 1800);
     }
   });
 
