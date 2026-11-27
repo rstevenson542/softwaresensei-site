@@ -376,6 +376,21 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   .quotes b { font-size: 21px; }
 }
 
+.vline { display: none; }
+@keyframes vtravel { 0% { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(15,74,55,0); } 12% { box-shadow: 0 0 0 7px rgba(15,74,55,.18); } 30% { box-shadow: 0 0 0 0 rgba(15,74,55,0); } }
+@media (max-width: 600px) {
+  .steps { position: relative; }
+  .steps > div:not(.vline) { position: relative; z-index: 1; }
+  .vline { display: block; position: absolute; left: 21px; top: 22px; bottom: 60px; width: 2px; background: #c3e2d2; }
+  .steps .vline .vpulse { padding: 0 !important; flex-basis: auto !important; max-width: none; font-size: 0; }
+  .vpulse { position: absolute; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--forest-700); box-shadow: 0 0 0 5px rgba(15,74,55,.12); animation: vtravel 3.6s linear infinite; }
+  .steps .bubble { animation: glow 3.6s ease-out infinite; }
+  .steps > div:nth-of-type(3) .bubble { animation-delay: 1.4s; }
+  .steps > div:nth-of-type(4) .bubble { animation-delay: 2.8s; }
+}
+@media (prefers-reduced-motion: reduce) { .vpulse, .steps .bubble { animation: none !important; } }
+
 /* Motion: slide in once; off for reduced motion */
 .js .slide { opacity: 0; transform: translateX(-40px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .js .slide.r { transform: translateX(40px); }
@@ -516,6 +531,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
       <div class="flow">
         <div class="flow-line" aria-hidden="true"><span class="pulse"></span><span class="pulse p2"></span></div>
         <div class="steps">
+          <div class="vline" aria-hidden="true"><span class="vpulse"></span></div>
           <div><a href="#p1" class="bubble" aria-label="See Part 1"><svg class="ico"><use href="#i-cal"/></svg></a><b>We fill your calendar</b><span>Ads, broadcasts and organic bring qualified buyers who can pay.</span></div>
           <div><a href="#p2" class="bubble" aria-label="See Part 2"><svg class="ico"><use href="#i-phone"/></svg></a><b>Our closers close</b><span>An elite, commission-only team takes every call, coached daily.</span></div>
           <div><a href="#p3" class="bubble" aria-label="See Part 3"><svg class="ico"><use href="#i-check"/></svg></a><b>You approve, in ten minutes</b><span>One morning report. One tap per decision. Cash in your account.</span></div>
