@@ -50,6 +50,7 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; }
 .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; color: var(--ink-2); }
 .nav-links a { text-decoration: none; } .nav-links a:hover { color: var(--ink); }
+.bname { display: flex; flex-direction: column; line-height: 1.05; } .bname small { font-size: 11px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
 .nav .btn { padding: 10px 16px; font-size: 15px; border-radius: 10px; }
 
 /* Hero */
@@ -59,7 +60,7 @@ p { margin: 0; }
 .hero .lead { max-width: 700px; font-size: 20px; line-height: 1.55; color: var(--ink-2); }
 .hero .lead b { color: var(--ink); font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; }
-.cta-note { font-size: 15px; color: var(--ink-3); }
+.cta-note { font-size: 15px; color: var(--ink-3); text-align: left; line-height: 1.4; }
 
 /* Portal: desktop layout at every size (scaled to fit) */
 .portal { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -83,6 +84,8 @@ p { margin: 0; }
 .w-steward svg { width: 26px; height: 26px; border-radius: 7px; display: block; flex: none; }
 .w-card { background: var(--well); border: 1px solid #ecebe6; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; margin-left: 36px; }
 .w-ad { display: flex; align-items: center; gap: 10px; }
+.w-meta { width: 30px; height: 30px; border-radius: 8px; background: #e7edf8; color: #3b5a8a; font-size: 9.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.w-ad small { display: block; font-size: 11.5px; color: var(--ink-3); }
 .w-thumb { width: 30px; height: 38px; border-radius: 5px; flex: none; background: linear-gradient(160deg, #1f5a45, #0f4a37); position: relative; }
 .w-thumb::after { content: ""; position: absolute; left: 11px; top: 14px; border-left: 8px solid rgba(255,255,255,.85); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
 .w-thumb.t2 { background: linear-gradient(160deg, #4e9c7c, #3e8e6e); }
@@ -143,13 +146,22 @@ p { margin: 0; }
 .steps b { font-size: 20px; }
 .steps span:last-child { font-size: 16px; color: var(--ink-2); max-width: 290px; }
 
+.inside { margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.inside h3 { font-size: 28px; letter-spacing: -0.02em; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chips a { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 99px; padding: 9px 16px; box-shadow: 0 0 0 1px var(--hairline); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.chips a:hover { box-shadow: 0 0 0 1px var(--forest-500); }
+.chips i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+
 /* Parts */
-.part { padding: 96px 0; border-top: 1px solid var(--hairline); }
+.part { padding: 96px 0; }
+#p2 { background: var(--surface); }
 .part-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 64px; align-items: center; }
 .part-grid.flip { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
 .part-text { display: flex; flex-direction: column; gap: 18px; }
 .part-text h2 { font-size: clamp(30px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
-.part-text p { font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.part-text p { font-size: 17px; line-height: 1.65; color: var(--ink-2); max-width: 60ch; }
+.part-text p.money { color: var(--ink); font-weight: 600; border-left: 3px solid var(--forest-700); padding-left: 14px; }
 .value { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--forest-700); border: 1px solid var(--mint-200); border-radius: 99px; padding: 4px 12px; }
 .ui { background: #fff; border-radius: 18px; box-shadow: var(--shadow-ui); padding: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; position: relative; }
 .ui-head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -197,7 +209,7 @@ p { margin: 0; }
 .ap-item.done { opacity: .55; } .ap-item.done .b { background: #eef7f2; color: var(--forest-700); }
 
 /* 90 days */
-.ninety { padding: 96px 0; border-top: 1px solid var(--hairline); }
+.ninety { padding: 96px 0; background: var(--surface); }
 .phases { display: flex; flex-direction: column; gap: 10px; }
 .phase { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; border: 1px solid transparent; transition: background .3s, border-color .3s; }
 .phase .when { font-size: 13px; font-weight: 600; color: var(--ink-3); }
@@ -222,7 +234,7 @@ p { margin: 0; }
 .chart i:nth-child(n+5) { background: var(--forest-500); } .chart i:nth-child(n+7) { background: var(--forest-700); }
 
 /* Pricing */
-.pricing { padding: 96px 0; background: var(--surface); border-top: 1px solid var(--hairline); }
+.pricing { padding: 96px 0; background: var(--paper); }
 .pricing .inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
 .vtable { width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 30px 70px -30px rgba(14,19,17,.22), 0 0 0 1px rgba(14,19,17,.06); overflow: hidden; font-size: 16px; text-align: left; }
 .vrow { display: flex; justify-content: space-between; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--hairline); }
@@ -235,15 +247,21 @@ p { margin: 0; }
 .yours .p small { font-size: 22px; font-weight: 500; color: var(--ink); letter-spacing: 0; margin-left: 4px; }
 .yours span { font-size: 15px; color: var(--ink-2); max-width: 620px; }
 
-/* Guarantee */
-.guarantee { background: var(--mint-100); padding: 104px 0; text-align: center; }
-.guarantee .inner { display: flex; flex-direction: column; align-items: center; gap: 26px; }
-.seal { width: 112px; height: 112px; border-radius: 50%; background: var(--forest-700); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 8px rgba(15,74,55,.12); }
-.seal b { font-size: 30px; line-height: 1; } .seal span { font-size: 11px; letter-spacing: .1em; font-weight: 600; }
-.guarantee h2 { font-size: clamp(34px, 5vw, 52px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; max-width: 900px; }
-.guarantee p { font-size: 19px; line-height: 1.55; color: #2f4a3f; max-width: 720px; }
-.terms3 { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 28px; font-size: 15px; color: #2f4a3f; text-align: left; max-width: 920px; }
-.terms3 li::before { content: "✓\00a0\00a0"; color: var(--forest-700); font-weight: 700; }
+.why { background: var(--mint-100); border-radius: 12px; padding: 14px 20px; font-size: 16px; color: #2f4a3f; }
+.why b { color: var(--forest-700); }
+.allin { font-size: 14px; color: var(--ink-3); max-width: 640px; }
+
+/* Guarantee: a signed certificate on the light page */
+.guarantee { padding: 104px 0; background: var(--paper); }
+.cert { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 22px; box-shadow: 0 40px 80px -44px rgba(14,19,17,.35), 0 0 0 1px rgba(14,19,17,.06); padding: 14px; }
+.cert-in { border: 1.5px solid var(--mint-200); border-radius: 14px; padding: 48px 56px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 40px; align-items: start; }
+.seal { width: 120px; height: 120px; border-radius: 50%; background: var(--forest-700); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 8px var(--mint-100); }
+.seal b { font-size: 32px; line-height: 1; } .seal span { font-size: 10.5px; letter-spacing: .1em; font-weight: 600; }
+.cert-body { display: flex; flex-direction: column; gap: 18px; }
+.cert-body h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.07; letter-spacing: -0.03em; font-weight: 600; }
+.cert-body p { font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.sig { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+.sig .sign { font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 34px; color: var(--forest-700); border-bottom: 1px solid var(--ink); align-self: flex-start; padding: 0 40px 0 2px; line-height: 1.2; }
 
 /* Booking band */
 .apply { background: var(--forest-700); color: #fff; text-align: center; padding: 96px 0; }
@@ -256,6 +274,7 @@ p { margin: 0; }
 .qualify li { display: flex; gap: 10px; } .qualify li svg { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--mint-100); }
 .apply .btn { background: #fff; color: var(--forest-700); padding: 16px 28px; font-size: 18px; }
 .apply .note { font-size: 15px; color: var(--mint-100); }
+.apply .scarce { font-size: 18px; color: var(--mint-100); max-width: 640px; }
 
 /* FAQ */
 .faq-sec { padding: 96px 0; }
@@ -269,7 +288,17 @@ p { margin: 0; }
 .faq details p { padding: 0 0 20px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 
 footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 14px; color: var(--ink-3); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: start; }
+.f-brand { display: flex; flex-direction: column; gap: 10px; }
+.f-links { display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--ink-2); }
+.f-links a { text-decoration: none; } .f-links a:hover { color: var(--ink); }
+.f-small { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); padding-top: 16px; font-size: 12.5px; }
+.mcta { display: none; }
+@media (max-width: 720px) {
+  .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; justify-content: center; align-items: center; gap: 8px; background: var(--forest-700); color: #fff; font-weight: 600; text-decoration: none; padding: 14px; border-radius: 14px; box-shadow: 0 12px 30px -10px rgba(14,19,17,.5); transform: translateY(140%); transition: transform .3s; }
+  .mcta.on { transform: none; } .mcta svg { width: 16px; height: 16px; }
+  footer .wrap { grid-template-columns: 1fr; } footer { padding-bottom: 96px; }
+}
 
 /* Motion: slide in once; off for reduced motion */
 .js .slide { opacity: 0; transform: translateX(-40px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -283,11 +312,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .part-grid .ui, .part-grid .screen { order: 2; }
   .quotes, .steps { grid-template-columns: 1fr; gap: 32px; }
   .flow-line { display: none; }
-  .terms3 { grid-template-columns: 1fr 1fr; }
+  .x-terms3 { grid-template-columns: 1fr 1fr; }
   .part, .ninety, .pricing, .apply, .faq-sec, .familiar, .dfy, .guarantee { padding: 64px 0; }
+  .cert-in { grid-template-columns: 1fr; padding: 32px 26px; gap: 24px; }
 }
 @media (max-width: 600px) {
-  .terms3 { grid-template-columns: 1fr; }
+  .x-terms3 { grid-template-columns: 1fr; }
   .vrow { flex-direction: column; gap: 6px; }
   .lb-row { grid-template-columns: 1.3fr .6fr .9fr; } .lb-row .cash { grid-column: 1 / -1; }
   .lanes { grid-template-columns: 70px repeat(5, minmax(0, 1fr)); }
@@ -313,12 +343,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg>Software Sensei</a>
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg><span class="bname">Steward<small>by Software Sensei</small></span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="#offer">The offer</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book a call</a>
+      <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call</a>
     </nav>
   </div>
 </header>
@@ -327,12 +357,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="hero">
     <div class="wrap">
       <div class="hero-inner">
-        <span class="eyebrow">Steward · for tech education companies</span>
+        <span class="eyebrow">For tech education founders already doing $40K+ a month</span>
         <h1>Take your tech education company from $40K to <span class="hl">$400K a month.</span></h1>
-        <p class="lead"><b>We run it for you.</b> We write and run your ads, fill your calendar with qualified buyers, and close them with our own team of closers. No software to learn. No one to hire. You approve the work in ten minutes a day.</p>
+        <p class="lead"><b>We run it for you.</b> Our ads fill your calendar with buyers who can pay. Our closers turn them into cash. You approve the work in ten minutes a day. No software to learn. No one to hire.</p>
         <div class="cta-row">
-          <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <span class="cta-note">30 minutes with Robert. No pitch deck.</span>
+          <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <span class="cta-note">Leave with a 90-day plan for your program,<br>whether you hire us or not.</span>
         </div>
       </div>
 
@@ -354,10 +384,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <div class="w-msgs">
               <div class="w-row step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><span><b>Morning, Dana.</b> I reviewed yesterday's 14 calls overnight. Maria closed 3, Marcus closed 1.</span></div>
               <div class="w-card step">
-                <b>Two new ads, built from buyers' own words</b>
-                <div class="w-ad"><span class="w-thumb"></span><span>"My job is next. What do I learn now?" · 0:38</span><span class="w-est">$41 per qualified call</span></div>
-                <div class="w-ad"><span class="w-thumb t2"></span><span>"The cloud role AI can't replace" · 0:52</span><span class="w-est">$48 per qualified call</span></div>
-                <div class="w-btns"><span class="go">Approve both</span><span>Edit</span></div>
+                <b>Two new ads, ready to launch</b>
+                <div class="w-ad"><span class="w-meta">Meta</span><span>"My job is next. What do I learn now?"<small>Reel · 0:38 · from 2 buyer quotes</small></span><span class="w-est">$41 / qualified call</span></div>
+                <div class="w-ad"><span class="w-meta">Meta</span><span>"The cloud role AI can't replace"<small>Reel · 0:52 · new angle</small></span><span class="w-est">$48 / qualified call</span></div>
+                <div class="w-btns"><span class="go">Approve both</span><span>Preview</span></div>
               </div>
               <div class="w-card step"><div class="w-coach"><span class="av k" data-photo="marcus">MR</span><span><b>Coaching · Marcus, 18:40 call</b><br>He skipped the money question. Coaching note sent; he practises it in today's role-play.</span></div></div>
               <div class="w-typing step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><i></i><i></i><i></i></div>
@@ -401,9 +431,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="dfy">
     <div class="wrap">
       <div class="dfy-head">
-        <span class="eyebrow">How it works</span>
-        <h2 class="h2">Done for you. <span class="hl">End to end.</span></h2>
-        <p>No software to learn. No one to hire. We run the whole thing.</p>
+        <h2 class="h2">You keep teaching. <span class="hl">We handle everything that sells.</span></h2>
+        <p>No software to learn. No one to hire. No sales meetings.</p>
       </div>
       <div class="flow">
         <div class="flow-line" aria-hidden="true"><span class="pulse"></span><span class="pulse p2"></span></div>
@@ -413,18 +442,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div><span class="bubble"><svg class="ico"><use href="#i-check"/></svg></span><b>You approve, in ten minutes</b><span>One morning report. One tap per decision. Cash in your account.</span></div>
         </div>
       </div>
+      <div class="inside">
+        <span class="eyebrow">Inside Steward</span>
+        <h3>Three parts. All run for you.</h3>
+        <div class="chips"><a href="#p1"><i style="background:var(--forest-700)"></i>The Demand Engine</a><a href="#p2"><i style="background:var(--forest-500)"></i>The Closer Bench</a><a href="#p3"><i style="background:var(--sage)"></i>The Portal</a></div>
+      </div>
     </div>
   </section>
 
   <div id="offer">
-    <section class="part">
+    <section class="part" id="p1">
       <div class="wrap part-grid">
         <div class="part-text slide">
           <span class="eyebrow">Part 1 · The Demand Engine</span>
-          <h2>A calendar full of <span class="hl">qualified buyers</span>, every week.</h2>
-          <span class="value">Value: $18,000/mo</span>
+          <h2>A calendar full of <span class="hl">buyers who can pay</span>. Every single week.</h2>
+          <span class="value">Cost to build in-house: $18,000/mo</span>
           <p>You don't need more leads. You need buyers: people who've seen the price, understood the program, and booked because they can pay. Meta ads are the main engine. We write every ad from your buyers' own words, test new creative every week, and put money only behind what pays back.</p>
           <p>Then we work the audience you already have. Broadcasts to your list and your organic content bring back the people who almost bought. The result is a predictable, scalable source of qualified calls, not a good month followed by a dry one.</p>
+          <p class="money">More qualified calls from the same budget is the cheapest growth you will ever buy.</p>
         </div>
         <div class="ui slide r" id="lanes" aria-label="Example: this week's sales calendar filling up, one lane per closer">
           <div class="ui-head"><b>This week · sales calendar</b><span><strong id="fillpct">71%</strong> of call slots filled</span></div>
@@ -443,7 +478,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </section>
 
-    <section class="part">
+    <section class="part" id="p2">
       <div class="wrap part-grid flip">
         <div class="ui slide" id="lb" aria-label="Example: closer performance this month, with a sale landing">
           <div class="ui-head"><b>Closer performance · November</b><span class="ex">Example data</span></div>
@@ -459,22 +494,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
         <div class="part-text slide r">
           <span class="eyebrow">Part 2 · The Closer Bench</span>
-          <h2>An elite sales team with <span class="hl">packed calendars</span>. You never manage it.</h2>
-          <span class="value">Value: $16,000/mo</span>
+          <h2>Closers who sell like you. <span class="hl">Managed by us.</span> Paid only when they close.</h2>
+          <span class="value">Cost to build in-house: $16,000/mo</span>
           <p>Top-tier, high-EQ closers who only earn when they close. We recruit them, train them on your best calls, and keep their calendars full. They represent your brand on every call, and you never take one yourself.</p>
-          <p>Then we keep them sharp. Every call is reviewed and coached the same day, and anyone who slips gets coached up or replaced. You don't herd cats, chase reps or worry about staffing. You just watch the cash come in.</p>
+          <p>Then we keep them sharp. Every call is reviewed and coached the same day, and anyone who slips gets coached up or replaced. You don't herd cats, chase reps or worry about staffing.</p>
+          <p class="money">Commission-only means every closer pays for themselves before they cost you a dollar.</p>
         </div>
       </div>
     </section>
 
-    <section class="part">
+    <section class="part" id="p3">
       <div class="wrap part-grid">
         <div class="part-text slide">
           <span class="eyebrow">Part 3 · The Portal</span>
           <h2>Get out of the weeds. <span class="hl">Sit in the CEO seat.</span></h2>
-          <span class="value">Value: $5,000/mo</span>
+          <span class="value">Cost to build in-house: $5,000/mo</span>
           <p>Ten minutes a day is all it takes. Every morning Steward tells you what happened overnight and puts every decision in one queue. Approve an ad, a broadcast or a new closer with one tap. Ask anything and get the answer with the numbers behind it.</p>
           <p>No status meetings, no spreadsheets, no chasing anyone. You lead the company, protect the brand and build what's next, while the machine runs.</p>
+          <p class="money">Your hours go back to the work only you can do: the program, the content, the partnerships.</p>
         </div>
         <div class="ui ap slide r" id="ap" aria-label="Example: the approval queue cleared in under ten minutes">
           <div class="ap-head"><b>Needs your OK</b><span>Your time today <strong id="apClock">0:00</strong> / 10:00</span></div>
@@ -519,7 +556,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
       <div class="part-text slide r">
         <span class="eyebrow">What happens after you book</span>
-        <h2>Your first 90 days, <span class="hl">step by step.</span></h2>
+        <h2>From kickoff to your first <span class="hl">$100K month added</span>: 90 days.</h2>
         <div class="phases" role="tablist">
           <button class="phase on" role="tab" aria-selected="true" data-p="0"><span class="when">Days 1–14 · Build</span><b>We learn your buyers and build the machine.</b><span class="more">We study your best calls and content, write the ads, funnel and emails, and recruit your closers. Your part: one kickoff call and access to your recordings.</span></button>
           <button class="phase" role="tab" aria-selected="false" data-p="1"><span class="when">Days 15–45 · Launch</span><b>Calls start landing. Our closers take over.</b><span class="more">Ads go live on a test budget, qualified buyers book, and our closers take every call. Your part: ten minutes a day in the portal.</span></button>
@@ -532,7 +569,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="pricing" id="pricing">
     <div class="wrap">
       <div class="inner">
-        <span class="eyebrow">Everything you get</span>
         <h2 class="h2">Here's what it would cost <span class="hl">to build it yourself.</span></h2>
         <div class="vtable slide">
           <div class="vrow"><span><b>The Demand Engine</b><small>Meta ads, email broadcasts and organic, written and run for you</small></span><b>$18,000/mo</b></div>
@@ -542,32 +578,38 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </div>
         <div class="yours">
           <span>Your price</span>
-          <span class="p">$3,000<small>/mo + 10% of cash collected</small></span>
-          <span>You fund the ads directly, with no markup. Your closers earn 10% of the cash they collect.</span>
+          <span class="p">$3,000<small>/month</small></span>
+          <span>Plus 10% of the cash from sales we bring in.</span>
         </div>
-        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="why"><b>Why so low?</b> Because most of what we earn comes from the 10%. We only win when you do.</div>
+        <p class="allin">All in: $3,000 a month, 10% to us and 10% to your closers on the cash they bring in, plus your ad spend, paid straight to Meta. No markups, no hidden fees.</p>
+        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
 
   <section class="guarantee">
-    <div class="wrap inner">
-      <div class="seal"><b>90</b><span>DAYS</span></div>
-      <span class="eyebrow">The guarantee</span>
-      <h2>If we don't add $100K a month in 90 days, your retainer stops.</h2>
-      <p>No more $3,000 a month. We keep working on commission alone until we get there. You only need to hold up your end:</p>
-      <ul class="terms3">
-        <li>A $5K+ program with proven results</li><li>20+ sales already closed on calls</li><li>A real organic presence</li>
-        <li>$15K+/mo in ads for the 90 days</li><li>Students onboarded within 48 hours</li><li>Approvals within 24 hours</li>
-      </ul>
+    <div class="wrap">
+      <div class="cert slide">
+        <div class="cert-in">
+          <div class="seal"><b>90</b><span>DAY</span><span>GUARANTEE</span></div>
+          <div class="cert-body">
+            <span class="eyebrow">The $100K-or-No-Retainer Guarantee</span>
+            <h2>If we don't add $100K a month in 90 days, your retainer stops.</h2>
+            <p>No more $3,000 a month. We keep working on commission alone until we get there. It holds when you hold up your end: a $5K+ program with proven results, 20+ sales already closed on calls, a real organic presence, $15K+ a month in ads for the 90 days, students onboarded within 48 hours and approvals within 24.</p>
+            <div class="sig"><span class="sign">Robert Stevenson</span><span>Robert Stevenson, Founder, Software Sensei</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="apply" id="apply">
     <div class="wrap">
       <div class="apply-inner">
-        <span class="eyebrow">Book your call</span>
+        <span class="eyebrow">Book your Growth Plan call</span>
         <h2>Book the call, or be the closer for another year.</h2>
+        <p class="scarce">We take on a handful of programs at a time, because each one gets its own closing team.</p>
         <div class="qualify">
           <b>This is for you if</b>
           <ul>
@@ -577,8 +619,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You'll fund $15,000+/mo in ads to get to $400K a month</li>
           </ul>
         </div>
-        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <p class="note">30 minutes with Robert. If it's not a fit, you'll hear it on the call.</p>
+        <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="note">30 minutes with Robert. You leave with a 90-day plan for your program, whether you hire us or not.</p>
       </div>
     </div>
   </section>
@@ -586,12 +628,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="faq-sec" id="faq">
     <div class="wrap">
       <div class="faq-head">
-        <span class="eyebrow">FAQ</span>
         <h2 class="h2">The questions you're too polite to ask.</h2>
       </div>
       <div class="faq">
         <details><summary>Is this software, or do you do the work?</summary><p>We do the work. We write and run your ads, build the funnel, recruit and manage the closers, and report to you every morning. The portal is just where you see it all and approve things.</p></details>
         <details><summary>Who are the closers, and what do they cost me?</summary><p>Top-tier, commission-only sales professionals. You pay them 10% of the cash they collect. We find them, train them on your best calls and manage them every day. You approve every hire.</p></details>
+        <details><summary>What exactly do I pay?</summary><p>$3,000 a month, plus 10% of the cash from sales we bring in. Your closers earn 10% of the cash they collect. You pay Meta directly for ads, with no markup. That's everything.</p></details>
         <details><summary>What if you miss?</summary><p>If you met every threshold and we haven't added $100K a month by day 90, the $3,000 retainer stops and we keep working on commission alone until we get there.</p></details>
         <details><summary>Is there a contract?</summary><p>Yes: a 90-day agreement covering the sprint, then month to month.</p></details>
         <details><summary>What do I own?</summary><p>Your ad account, pages, email list, the content we create and your closers' agreements. The Steward system itself, its AI, playbooks and coaching, stays with us. You see and steer its work through your portal.</p></details>
@@ -606,16 +648,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg>Software Sensei</a>
-    <span>© 2026 Software Sensei. Steward.</span>
+    <div class="f-brand"><a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg><span class="bname">Steward<small>by Software Sensei</small></span></a><span>Done-for-you growth for tech education companies.</span></div>
+    <nav class="f-links" aria-label="Footer"><a href="#offer">The offer</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book a call</a><a href="mailto:robert@softwaresensei.org">robert@softwaresensei.org</a></nav>
+    <span class="f-small">© 2026 Software Sensei. Dashboard and numbers shown are examples.</span>
   </div>
 </footer>
+<a class="mcta" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Book your Growth Plan call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <script>
 (function () {
   var nav = document.getElementById("nav");
   function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 8); }
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  var mc = document.querySelector('.mcta');
+  function onScroll2() { if (mc) mc.classList.toggle('on', window.scrollY > 700 && (window.innerHeight + window.scrollY) < document.body.scrollHeight - 400); }
+  window.addEventListener("scroll", function () { onScroll(); onScroll2(); }, { passive: true }); onScroll(); onScroll2();
   // closer photos: drop maria.jpg, marcus.jpg, dev.jpg, aisha.jpg into closers/ and they replace the initials
   document.querySelectorAll('[data-photo]').forEach(function (el) {
     var img = new Image(); img.alt = '';
