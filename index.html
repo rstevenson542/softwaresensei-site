@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Steward by Software Sensei · Done-for-you growth for AI education companies</title>
 <meta name="description" content="Scale your AI education company from $40K to $400K a month. We run your ads, fill your calendar with qualified buyers and close them with our own closers. Done for you.">
-<meta property="og:title" content="Steward by Software Sensei">
-<meta property="og:description" content="Scale your AI education company from $40K to $400K a month. Done for you.">
+<link rel="canonical" href="https://softwaresensei.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steward by Software Sensei">
+<meta property="og:url" content="https://softwaresensei.org/">
+<meta property="og:title" content="Add $100K a month in 90 days, or stop paying the retainer">
+<meta property="og:description" content="For AI education founders selling $8K+ programs. We run your ads and close your calls, so you never take another sales call. Get your free 90-day plan.">
+<meta property="og:image" content="https://softwaresensei.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steward: add $100K a month in 90 days, or stop paying the retainer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Add $100K a month in 90 days, or stop paying the retainer">
+<meta name="twitter:description" content="For AI education founders selling $8K+ programs. We run your ads and close your calls. Get your free 90-day plan.">
+<meta name="twitter:image" content="https://softwaresensei.org/og.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap">
 <style>
 /* Steward by Software Sensei, v4 (2026-11-27). Forest + mint highlighter. */
 :root {
@@ -33,7 +45,9 @@ p { margin: 0; }
 .hl { background: var(--mint-100); padding: 0 .18em; border-radius: .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--forest-700); color: #fff; font-weight: 600; text-decoration: none;
   padding: 14px 22px; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.12); white-space: nowrap; }
-.btn:hover { background: #0b3b2c; }
+/* Finishing touch: same-green gradient so the button reads as pressable */
+.btn { background: linear-gradient(180deg, #155a44 0%, var(--forest-700) 100%); box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 6px 14px -8px rgba(15,74,55,.55), inset 0 1px 0 rgba(255,255,255,.16); }
+.btn:hover { background: linear-gradient(180deg, #0f4a37 0%, #0b3b2c 100%); }
 .btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--forest-500); outline-offset: 3px; border-radius: 6px; }
 .btn svg { width: 16px; height: 16px; }
 .mark { width: 28px; height: 28px; border-radius: 8px; display: block; flex: none; }
@@ -42,6 +56,24 @@ p { margin: 0; }
 .av { width: 28px; height: 28px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; overflow: hidden; }
 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .av.m { background: #8a5a44; } .av.k { background: #4a5b7a; } .av.d { background: #6b7a3e; } .av.a { background: #7a4a6b; }
+
+/* Finishing touches: typography */
+body { font-kerning: normal; text-rendering: optimizeLegibility; }
+p, li, .quotes span, .cta-note { text-wrap: pretty; }
+.quotes b { text-indent: -0.42em; } /* hang the opening quote mark in the margin */
+.proof { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 15px; color: var(--ink-2); background: #fff; border-radius: 99px; padding: 8px 18px 8px 8px; box-shadow: 0 1px 2px rgba(14,19,17,.05), 0 0 0 1px rgba(14,19,17,.07); }
+.proof b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.proof .tag { background: var(--mint-100); color: var(--forest-700); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-radius: 99px; padding: 4px 10px; }
+
+/* Mobile pass, 2026-11-27 */
+.ap-head b, .ap-head span { white-space: nowrap; }
+.pl-tot { gap: 16px; }
+@media (max-width: 600px) {
+  .proof { border-radius: 16px; padding: 12px 16px; flex-direction: column; gap: 6px; }
+  .ap-head { flex-wrap: wrap; gap: 6px 12px; padding: 14px 16px; }
+  .pl-tot { padding: 14px 16px; font-size: 15px; }
+  .pl-tot span:last-child { font-size: 19px; }
+}
 
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 20; background: rgba(250,250,246,.86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top, 0px); }
@@ -54,7 +86,7 @@ p { margin: 0; }
 .nav .btn { padding: 10px 16px; font-size: 15px; border-radius: 10px; }
 
 /* Hero */
-.hero { padding: 72px 0 96px; text-align: center; }
+.hero { padding: 72px 0 96px; text-align: center; overflow-x: clip; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 980px; margin: 0 auto; }
 .hero h1 { max-width: 1000px; font-size: clamp(36px, 5.6vw, 62px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
 .hero .lead { max-width: 700px; font-size: 20px; line-height: 1.55; color: var(--ink-2); }
@@ -65,6 +97,10 @@ p { margin: 0; }
 /* Portal: desktop layout at every size (scaled to fit) */
 .portal { margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .window-fit { width: 100%; }
+/* Finishing touch: soft mint spotlight under the portal so it looks lit, not pasted on */
+.portal { position: relative; isolation: isolate; }
+.portal::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -12%; right: -12%; top: 6%; height: 92%;
+  background: radial-gradient(ellipse 50% 50% at 50% 45%, rgba(214,238,227,.95), rgba(214,238,227,.45) 45%, transparent 72%); filter: blur(8px); }
 .window { width: 100%; height: 560px; background: #fff; color: var(--ink-2); border-radius: 16px; box-shadow: 0 30px 70px -30px rgba(14,19,17,.22), 0 0 0 1px rgba(14,19,17,.08); overflow: hidden; text-align: left; font-size: 13.5px; line-height: 1.5;
   display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px; transform-origin: top left; }
 .window b { color: var(--ink); }
@@ -120,7 +156,15 @@ p { margin: 0; }
 .window { position: relative; }
 
 /* Sound familiar */
-.familiar { background: var(--ink); color: #fff; padding: 104px 0; }
+.familiar { background: var(--ink); color: #fff; padding: 104px 0; position: relative; overflow: hidden; isolation: isolate; }
+
+/* Finishing touch: forest glow behind the headline, fine grid that fades before the quotes */
+.familiar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 50% 0%, rgba(62,142,110,.30), rgba(15,74,55,.10) 55%, transparent 80%); }
+.familiar::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(214,238,227,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(214,238,227,.055) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: center -1px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 18%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 65% 55% at 50% 18%, #000 25%, transparent 78%); }
 .familiar .inner { display: flex; flex-direction: column; align-items: center; gap: 48px; }
 .familiar .eyebrow { color: #9fb3aa; margin-bottom: -32px; }
 .fam-h { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; text-align: center; max-width: 900px; }
@@ -284,7 +328,12 @@ p { margin: 0; }
 /* Guarantee: its own light-green band; promise left, conditions right */
 .yours .plus { font-size: 18px; color: var(--ink-2); }
 .yours .win { font-size: 14px; color: var(--ink-3); }
-.guarantee { background: var(--mint-100); padding: 104px 0; }
+.guarantee { background: var(--mint-100); padding: 104px 0; position: relative; overflow: hidden; isolation: isolate; }
+
+/* Finishing touch: faint forest dot field, strongest behind the promise, fading out */
+.guarantee::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(15,74,55,.16) 1px, transparent 1.4px); background-size: 22px 22px; background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 30% 50%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 30% 50%, #000 15%, transparent 75%); }
 .g-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: center; }
 .g-left { display: flex; flex-direction: column; gap: 18px; }
 .g-badge { display: flex; align-items: center; gap: 16px; }
@@ -294,7 +343,8 @@ p { margin: 0; }
 .g-left p { font-size: 17.5px; line-height: 1.6; color: #2f4a3f; max-width: 58ch; }
 .g-left .g-why { font-size: 15.5px; }
 .g-left .g-why b { color: var(--forest-700); }
-.sign { font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", cursive; font-size: 32px; color: var(--forest-700); line-height: 1.1; margin-top: 4px; }
+/* Interim signature face until Robert's real signature is traced */
+.sign { font-family: "Mrs Saint Delafield", "Snell Roundhand", cursive; font-size: 54px; font-weight: 400; color: var(--forest-700); line-height: 1; margin-top: 4px; }
 .sig-cap { font-size: 13px; color: #2f4a3f; margin-top: -12px; }
 .g-card { background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 30px 70px -36px rgba(14,19,17,.3); display: flex; flex-direction: column; gap: 6px; }
 .g-card-h { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--forest-700); }
@@ -439,7 +489,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   <div class="wrap">
     <a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg><span class="bname">Steward<small>by Software Sensei</small></span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#offer">The offer</a>
+      <a href="#offer">Steward</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Get your 90-day plan</a>
@@ -458,6 +508,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Get your 90-day plan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <span class="cta-note">A 30-minute call with Robert.<br>The plan is yours, whether you hire us or not.</span>
         </div>
+        <p class="proof"><span class="tag">Recent result</span><span><b>$363K in 90 days</b> for Clarusway, from <b>$28K</b> in ads.</span></p>
       </div>
 
       <div class="portal">
@@ -476,14 +527,14 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <div class="w-main">
             <div class="w-head">Steward · your morning report <span>· Thu, Nov 26</span></div>
             <div class="w-msgs">
-              <div class="w-row step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><span><b>Morning, Dana.</b> I reviewed yesterday's 14 calls overnight. Maria closed 3, Marcus closed 1.</span></div>
+              <div class="w-row step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><span><b>Morning, Dana.</b> I reviewed yesterday’s 14 calls overnight. Maria closed 3, Marcus closed 1.</span></div>
               <div class="w-card step">
                 <b>Two new ads, ready to launch</b>
-                <div class="w-ad"><span class="w-meta">Meta</span><span>"AI won't replace you. Someone using AI agents will."<small>Reel · 0:38 · from 2 buyer quotes</small></span><span class="w-est">$41 / qualified call</span></div>
-                <div class="w-ad"><span class="w-meta">Meta</span><span>"The 3 agents every recruiter should run"<small>Reel · 0:52 · new angle</small></span><span class="w-est">$48 / qualified call</span></div>
+                <div class="w-ad"><span class="w-meta">Meta</span><span>“AI won’t replace you. Someone using AI agents will.”<small>Reel · 0:38 · from 2 buyer quotes</small></span><span class="w-est">$41 / qualified call</span></div>
+                <div class="w-ad"><span class="w-meta">Meta</span><span>“The 3 agents every recruiter should run”<small>Reel · 0:52 · new angle</small></span><span class="w-est">$48 / qualified call</span></div>
                 <div class="w-btns"><span class="go">Approve both</span><span>Preview</span></div>
               </div>
-              <div class="w-card step"><div class="w-coach"><span class="av k" data-photo="marcus">MR</span><span><b>Coaching · Marcus, 18:40 call</b><br>He skipped the money question. Coaching note sent; he practises it in today's role-play.</span></div></div>
+              <div class="w-card step"><div class="w-coach"><span class="av k" data-photo="marcus">MR</span><span><b>Coaching · Marcus, 18:40 call</b><br>He skipped the money question. Coaching note sent; he practises it in today’s role-play.</span></div></div>
               <div class="w-typing step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><i></i><i></i><i></i></div>
               <div class="w-row w-sale step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><span><b>New sale.</b> Maria just closed Priya R., paid in full. November just passed $410K.</span></div>
             </div>
@@ -515,12 +566,12 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
       <span class="eyebrow">Sound familiar?</span>
       <h2 class="fam-h">Why your AI education company is stuck on a revenue plateau.</h2>
       <div class="quotes">
-        <div class="slide"><b>"Every AI launch sells. Then it flatlines."</b><span>Each launch spikes, then sales go quiet until the next one. So revenue rides a roller coaster: you can't plan hires, can't plan cash, and every slow month feels like the start of the end.</span></div>
-        <div class="slide r"><b>"We tried ads. They didn't work."</b><span>Clicks, cheap leads, and people who couldn't afford the program. So you burned the budget, decided paid growth isn't for you, and capped the company at whatever organic can carry.</span></div>
-        <div class="slide"><b>"I'm still the best closer we have."</b><span>Every sale goes through your calendar. So the company can never be bigger than your week, and the day you stop taking calls, revenue stops with you.</span></div>
-        <div class="slide r"><b>"When I put my foot on the gas, nothing happens."</b><span>More spend, more hires, same ceiling. So you work harder every year for the same number, while programs worse than yours outsell you.</span></div>
+        <div class="slide"><b>“Every AI launch sells. Then it flatlines.”</b><span>Each launch spikes, then sales go quiet until the next one. So revenue rides a roller coaster: you can’t plan hires, can’t plan cash, and every slow month feels like the start of the end.</span></div>
+        <div class="slide r"><b>“We tried ads. They didn’t work.”</b><span>Clicks, cheap leads, and people who couldn’t afford the program. So you burned the budget, decided paid growth isn’t for you, and capped the company at whatever organic can carry.</span></div>
+        <div class="slide"><b>“I’m still the best closer we have.”</b><span>Every sale goes through your calendar. So the company can never be bigger than your week, and the day you stop taking calls, revenue stops with you.</span></div>
+        <div class="slide r"><b>“When I put my foot on the gas, nothing happens.”</b><span>More spend, more hires, same ceiling. So you work harder every year for the same number, while programs worse than yours outsell you.</span></div>
       </div>
-      <p class="turn">You built a program that works.<br><span>What's missing is the machine that sells it, while the AI window is still open.</span></p>
+      <p class="turn">You built a program that works.<br><span>What’s missing is the machine that sells it, while the AI window is still open.</span></p>
     </div>
   </section>
 
@@ -550,7 +601,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <span class="eyebrow tag"><span class="tbub"><svg class="ico"><use href="#i-cal"/></svg></span>Part 1 · The Demand Engine</span>
           <h2>A calendar full of <span class="hl">buyers who can pay</span>. Every single week.</h2>
           <span class="value">Cost to build in-house: $43,100/mo</span>
-          <p>You don't need more leads. You need buyers: people who've seen the price, understood the program, and booked because they can pay. Meta ads are the main engine. We write every ad from your buyers' own words, test new creative every week, and put money only behind what pays back.</p>
+          <p>You don’t need more leads. You need buyers: people who’ve seen the price, understood the program, and booked because they can pay. Meta ads are the main engine. We write every ad from your buyers’ own words, test new creative every week, and put money only behind what pays back.</p>
           <p>Then we work the audience you already have. Broadcasts to your list and your organic content bring back the people who almost bought. The result is a predictable, scalable source of qualified calls, not a good month followed by a dry one.</p>
           <p class="money">More qualified calls from the same budget is the cheapest growth you will ever buy.</p>
         </div>
@@ -590,7 +641,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <h2>Closers who sell like you. <span class="hl">Managed by us.</span> Paid only when they close.</h2>
           <span class="value">Cost to build in-house: $32,800/mo</span>
           <p>Top-tier, high-EQ closers who only earn when they close. We recruit them, train them on your best calls, and keep their calendars full. They represent your brand on every call, and you never take one yourself.</p>
-          <p>Then we keep them sharp. Every call is reviewed and coached the same day, and anyone who slips gets coached up or replaced. You don't herd cats, chase reps or worry about staffing.</p>
+          <p>Then we keep them sharp. Every call is reviewed and coached the same day, and anyone who slips gets coached up or replaced. You don’t herd cats, chase reps or worry about staffing.</p>
           <p class="money">Commission-only means every closer pays for themselves before they cost you a dollar.</p>
         </div>
       </div>
@@ -603,15 +654,15 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <h2>Get out of the weeds. <span class="hl">Sit in the CEO seat.</span></h2>
           <span class="value">Cost to build in-house: $8,900/mo</span>
           <p>Ten minutes a day is all it takes. Every morning Steward tells you what happened overnight and puts every decision in one queue. Approve an ad, a broadcast or a new closer with one tap. Ask anything and get the answer with the numbers behind it.</p>
-          <p>No status meetings, no spreadsheets, no chasing anyone. You lead the company, protect the brand and build what's next, while the machine runs.</p>
+          <p>No status meetings, no spreadsheets, no chasing anyone. You lead the company, protect the brand and build what’s next, while the machine runs.</p>
           <p class="money">Your hours go back to the work only you can do: the program, the content, the partnerships.</p>
         </div>
         <div class="ui ap slide r" id="ap" aria-label="Example: the approval queue cleared in under ten minutes">
           <div class="ap-head"><b>Needs your OK</b><span>Your time today <strong id="apClock">0:00</strong> / 10:00</span></div>
           <div class="ap-prog"><i id="apProg"></i></div>
           <div class="ap-list">
-            <div class="ap-item"><span class="tile" style="background:#e3f1ea;color:#0f4a37"><svg class="ico"><use href="#i-play"/></svg></span><span class="t"><b>New ad: "AI won't replace you…"</b><span>Built from 2 buyer quotes · projected $41 per qualified call</span></span><span class="b">Approve</span></div>
-            <div class="ap-item"><span class="tile" style="background:#e9eef6;color:#3b5a8a"><svg class="ico"><use href="#i-mail"/></svg></span><span class="t"><b>Broadcast: "Replay, 48 hours"</b><span>To 12,400 subscribers · Thursday 9am</span></span><span class="b">Approve</span></div>
+            <div class="ap-item"><span class="tile" style="background:#e3f1ea;color:#0f4a37"><svg class="ico"><use href="#i-play"/></svg></span><span class="t"><b>New ad: “AI won’t replace you…”</b><span>Built from 2 buyer quotes · projected $41 per qualified call</span></span><span class="b">Approve</span></div>
+            <div class="ap-item"><span class="tile" style="background:#e9eef6;color:#3b5a8a"><svg class="ico"><use href="#i-mail"/></svg></span><span class="t"><b>Broadcast: “Replay, 48 hours”</b><span>To 12,400 subscribers · Thursday 9am</span></span><span class="b">Approve</span></div>
             <div class="ap-item"><span class="tile" style="background:#f3ece6;color:#8a5a44"><svg class="ico"><use href="#i-user"/></svg></span><span class="t"><b>New closer: Aisha K.</b><span>Passed role-play, 8.6/10</span></span><span class="b">Approve</span></div>
             <div class="ap-item"><span class="tile" style="background:#eef2e4;color:#5b6a2e"><svg class="ico"><use href="#i-trend"/></svg></span><span class="t"><b>Raise Meta budget to $650/day</b><span>Cost per qualified call held at $45 for 7 days</span></span><span class="b">Approve</span></div>
             <span class="ex">Example data</span>
@@ -662,7 +713,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   <section class="pricing" id="pricing">
     <div class="wrap">
       <div class="inner">
-        <h2 class="h2">Here's what it would cost <span class="hl">to build it yourself.</span></h2>
+        <h2 class="h2">Here’s what it would cost <span class="hl">to build it yourself.</span></h2>
         <div class="pl slide">
           <div class="pl-h"><span><b>Monthly operating expenses</b><small>If you built Steward in-house</small></span><span>Per month</span></div>
           <div class="pl-cat">Marketing</div>
@@ -689,8 +740,8 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
       <div class="g-left slide">
         <div class="g-badge"><span class="seal"><b>90</b><span>DAY</span><span>GUARANTEE</span></span><span class="eyebrow">The $100K-or-No-Retainer Guarantee</span></div>
         <h2>Add $100K a month in 90 days, or stop paying the retainer.</h2>
-        <p>Every agency gets paid whether you grow or not. We don't think that's fair. So if we haven't added $100K a month to your business by day 90, your $3,000 retainer stops, and we keep working on commission alone until we get there.</p>
-        <p class="g-why"><b>Why we can promise this:</b> we only take on programs we already believe we can scale. If we don't think we can hit the number, we'll tell you on the call, before you pay a cent.</p>
+        <p>Every agency gets paid whether you grow or not. We don’t think that’s fair. So if we haven’t added $100K a month to your business by day 90, your $3,000 retainer stops, and we keep working on commission alone until we get there.</p>
+        <p class="g-why"><b>Why we can promise this:</b> we only take on programs we already believe we can scale. If we don’t think we can hit the number, we’ll tell you on the call, before you pay a cent.</p>
         <span class="sign">Robert Stevenson</span>
         <span class="sig-cap">Robert Stevenson, Founder</span>
       </div>
@@ -719,14 +770,14 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
           <div class="qualify"><b>This is for you if</b><ul>
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You teach agentic AI to professionals or businesses, at $8,000+</li>
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You have strong student results to point to</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You've closed 20+ sales on calls</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You'll fund $15,000+/mo in ads to get to $400K a month</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You’ve closed 20+ sales on calls</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You’ll fund $15,000+/mo in ads to get to $400K a month</li>
           </ul></div>
           <div class="qualify not"><b>This is not for you if</b><ul>
             <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Your program is under $8,000</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You can't onboard 2–3 new students a day</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You don't yet have strong student results to point to</li>
-            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You're not all-in on AI</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You can’t onboard 2–3 new students a day</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You don’t yet have strong student results to point to</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>You’re not all-in on AI</li>
           </ul></div>
         </div>
         <a class="btn" href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Get your 90-day plan <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -738,18 +789,18 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   <section class="faq-sec" id="faq">
     <div class="wrap">
       <div class="faq-head">
-        <h2 class="h2">The questions you're too polite to ask.</h2>
+        <h2 class="h2">The questions you’re too polite to ask.</h2>
       </div>
       <div class="faq">
         <details><summary>Is this software, or do you do the work?</summary><p>We do the work. We write and run your ads, build the funnel, recruit and manage the closers, and report to you every morning. The portal is just where you see it all and approve things.</p></details>
         <details><summary>Who are the closers, and what do they cost me?</summary><p>Top-tier, commission-only sales professionals. You pay them 10% of the cash they collect. We find them, train them on your best calls and manage them every day. You approve every hire.</p></details>
-        <details><summary>What exactly do I pay?</summary><p>$3,000 a month, plus 10% of the cash from sales we bring in. Your closers earn 10% of the cash they collect. You pay Meta directly for ads, with no markup. That's everything.</p></details>
-        <details><summary>What if you miss?</summary><p>If you met every threshold and we haven't added $100K a month by day 90, the $3,000 retainer stops and we keep working on commission alone until we get there.</p></details>
+        <details><summary>What exactly do I pay?</summary><p>$3,000 a month, plus 10% of the cash from sales we bring in. Your closers earn 10% of the cash they collect. You pay Meta directly for ads, with no markup. That’s everything.</p></details>
+        <details><summary>What if you miss?</summary><p>If you met every threshold and we haven’t added $100K a month by day 90, the $3,000 retainer stops and we keep working on commission alone until we get there.</p></details>
         <details><summary>Is there a contract?</summary><p>Yes: a 90-day agreement covering the sprint, then month to month.</p></details>
-        <details><summary>What do I own?</summary><p>Your ad account, pages, email list, the content we create and your closers' agreements. The Steward system itself, its AI, playbooks and coaching, stays with us. You see and steer its work through your portal.</p></details>
+        <details><summary>What do I own?</summary><p>Your ad account, pages, email list, the content we create and your closers’ agreements. The Steward system itself, its AI, playbooks and coaching, stays with us. You see and steer its work through your portal.</p></details>
         <details><summary>How much should I budget for ads?</summary><p>At least $15,000 a month for the 90 days. The first month finds what works; months two and three scale it.</p></details>
-        <details><summary>Why does AI matter here?</summary><p>It does the work agencies charge headcount for: writing and testing ads daily, reviewing every call, reporting every morning. That's how one small team runs your whole growth engine for less than one hire.</p></details>
-        <details><summary>What if my offer isn't converting yet?</summary><p>Then we'll tell you on the first call, before you spend anything. We only start with programs priced at $8,000 or more that have already closed at least 20 sales on calls.</p></details>
+        <details><summary>Why does AI matter here?</summary><p>It does the work agencies charge headcount for: writing and testing ads daily, reviewing every call, reporting every morning. That’s how one small team runs your whole growth engine for less than one hire.</p></details>
+        <details><summary>What if my offer isn’t converting yet?</summary><p>Then we’ll tell you on the first call, before you spend anything. We only start with programs priced at $8,000 or more that have already closed at least 20 sales on calls.</p></details>
         <details><summary>Why only AI education?</summary><p>Because agentic AI is the one skill every professional and every business now needs, from lawyers and recruiters to consultants and contractors. We focus only on programs that teach it, so every ad, every closer and every playbook is built for these buyers.</p></details>
       </div>
     </div>
@@ -759,7 +810,7 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
 <footer>
   <div class="wrap">
     <div class="f-brand"><a class="brand" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg><span class="bname">Steward<small>by Software Sensei</small></span></a><span>Done-for-you growth for AI education companies.</span></div>
-    <nav class="f-links" aria-label="Footer"><a href="#offer">The offer</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Get your 90-day plan</a><a href="mailto:robert@softwaresensei.org">robert@softwaresensei.org</a></nav>
+    <nav class="f-links" aria-label="Footer"><a href="#offer">Steward</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://cal.com/robert-stevenson-vmajin/growth-partner-fit-call">Get your 90-day plan</a><a href="mailto:robert@softwaresensei.org">robert@softwaresensei.org</a></nav>
     <span class="f-small">© 2026 Software Sensei. Dashboard and numbers shown are examples.</span>
   </div>
 </footer>
