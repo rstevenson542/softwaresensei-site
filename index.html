@@ -112,6 +112,10 @@ p { margin: 0; }
 .js-dash .step.show { display: flex; animation: pop .45s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
+.confetti { position: absolute; top: 40%; width: 7px; height: 11px; border-radius: 2px; pointer-events: none; animation: fall 1.6s cubic-bezier(.2,.6,.4,1) forwards; z-index: 5; }
+@keyframes fall { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
+.window { position: relative; }
+
 /* Sound familiar */
 .familiar { background: var(--ink); color: #fff; padding: 104px 0; }
 .familiar .inner { display: flex; flex-direction: column; align-items: center; gap: 48px; }
@@ -351,8 +355,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <div class="w-row step"><span class="w-steward"><svg aria-hidden="true" width="28" height="28" style="border-radius:8px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F4A37"/><path d="M24.8075 43.5Q23.4875 43.5 22.0275 43.1Q20.5675 42.7 19.8075 42.1Q19.5275 41.86 19.5675 41.38L20.4475 36.14Q20.5275 35.62 20.927500000000002 35.62Q21.3675 35.62 21.3675 36.18L21.4475 38.1Q21.5275 40.38 22.5475 41.44Q23.5675 42.5 25.0475 42.5Q26.3275 42.5 27.247500000000002 41.68Q28.1675 40.86 28.1675 39.26Q28.1675 38.34 27.887500000000003 37.56Q27.6075 36.78 27.0075 35.88Q26.4075 34.980000000000004 25.3675 33.7Q24.0075 31.939999999999998 23.3475 30.68Q22.6875 29.42 22.6875 28.060000000000002Q22.6875 25.54 24.2675 24.02Q25.8475 22.5 28.2875 22.5Q29.3675 22.5 30.3875 22.82Q31.4075 23.14 32.0875 23.78Q32.447500000000005 24.06 32.3275 24.5L31.207500000000003 29.86Q31.0875 30.380000000000003 30.7275 30.380000000000003Q30.3675 30.380000000000003 30.2875 29.82L30.1675 27.9Q30.0075 25.5 29.5475 24.46Q29.0875 23.42 27.6475 23.42Q26.3675 23.42 25.567500000000003 24.3Q24.767500000000002 25.18 24.767500000000002 26.42Q24.767500000000002 27.740000000000002 25.4875 28.84Q26.2075 29.939999999999998 27.4475 31.62Q29.0875 33.78 29.6675 35.06Q30.247500000000002 36.34 30.247500000000002 37.66Q30.247500000000002 39.34 29.5075 40.660000000000004Q28.7675 41.980000000000004 27.5275 42.74Q26.2875 43.5 24.8075 43.5ZM36.8875 43.5Q35.5675 43.5 34.1075 43.1Q32.6475 42.7 31.887500000000003 42.1Q31.6075 41.86 31.6475 41.38L32.5275 36.14Q32.6075 35.62 33.0075 35.62Q33.447500000000005 35.62 33.447500000000005 36.18L33.5275 38.1Q33.6075 40.38 34.6275 41.44Q35.6475 42.5 37.127500000000005 42.5Q38.4075 42.5 39.3275 41.68Q40.2475 40.86 40.2475 39.26Q40.2475 38.34 39.9675 37.56Q39.6875 36.78 39.087500000000006 35.88Q38.487500000000004 34.980000000000004 37.447500000000005 33.7Q36.087500000000006 31.939999999999998 35.42750000000001 30.68Q34.767500000000005 29.42 34.767500000000005 28.060000000000002Q34.767500000000005 25.54 36.347500000000004 24.02Q37.9275 22.5 40.36750000000001 22.5Q41.447500000000005 22.5 42.4675 22.82Q43.487500000000004 23.14 44.167500000000004 23.78Q44.5275 24.06 44.4075 24.5L43.2875 29.86Q43.167500000000004 30.380000000000003 42.807500000000005 30.380000000000003Q42.447500000000005 30.380000000000003 42.36750000000001 29.82L42.2475 27.9Q42.087500000000006 25.5 41.627500000000005 24.46Q41.167500000000004 23.42 39.727500000000006 23.42Q38.447500000000005 23.42 37.64750000000001 24.3Q36.847500000000004 25.18 36.847500000000004 26.42Q36.847500000000004 27.740000000000002 37.5675 28.84Q38.2875 29.939999999999998 39.5275 31.62Q41.167500000000004 33.78 41.7475 35.06Q42.3275 36.34 42.3275 37.66Q42.3275 39.34 41.587500000000006 40.660000000000004Q40.847500000000004 41.980000000000004 39.6075 42.74Q38.3675 43.5 36.8875 43.5Z" fill="#FFFFFF"/></svg></span><span><b>Morning, Dana.</b> I reviewed yesterday's 14 calls overnight. Maria closed 3, Marcus closed 1.</span></div>
               <div class="w-card step">
                 <b>Two new ads, built from buyers' own words</b>
-                <div class="w-ad"><span class="w-thumb"></span><span>"My job is next. What do I learn now?" · 0:38</span><span class="w-est">Est. $390/sale</span></div>
-                <div class="w-ad"><span class="w-thumb t2"></span><span>"The cloud role AI can't replace" · 0:52</span><span class="w-est">Est. $415/sale</span></div>
+                <div class="w-ad"><span class="w-thumb"></span><span>"My job is next. What do I learn now?" · 0:38</span><span class="w-est">$41 per qualified call</span></div>
+                <div class="w-ad"><span class="w-thumb t2"></span><span>"The cloud role AI can't replace" · 0:52</span><span class="w-est">$48 per qualified call</span></div>
                 <div class="w-btns"><span class="go">Approve both</span><span>Edit</span></div>
               </div>
               <div class="w-card step"><div class="w-coach"><span class="av k" data-photo="marcus">MR</span><span><b>Coaching · Marcus, 18:40 call</b><br>He skipped the money question. Coaching note sent; he practises it in today's role-play.</span></div></div>
@@ -385,10 +389,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap inner">
       <span class="eyebrow">Sound familiar?</span>
       <div class="quotes">
-        <div class="slide"><b>"Organic works. Until it doesn't."</b><span>A great month depends on the algorithm and on you having time to post.</span></div>
-        <div class="slide r"><b>"We tried ads. They didn't work."</b><span>Clicks, cheap leads, and people who couldn't afford the program.</span></div>
-        <div class="slide"><b>"I'm still the best closer we have."</b><span>Every sale goes through your calendar, so growth stops when you do.</span></div>
-        <div class="slide r"><b>"When I put my foot on the gas, nothing happens."</b><span>More spend, more hires, same ceiling.</span></div>
+        <div class="slide"><b>"Organic works. Until it doesn't."</b><span>A great month depends on the algorithm and on you having time to post. So revenue rides a roller coaster: you can't plan hires, can't plan cash, and every slow month feels like the start of the end.</span></div>
+        <div class="slide r"><b>"We tried ads. They didn't work."</b><span>Clicks, cheap leads, and people who couldn't afford the program. So you burned the budget, decided paid growth isn't for you, and capped the company at whatever organic can carry.</span></div>
+        <div class="slide"><b>"I'm still the best closer we have."</b><span>Every sale goes through your calendar. So the company can never be bigger than your week, and the day you stop taking calls, revenue stops with you.</span></div>
+        <div class="slide r"><b>"When I put my foot on the gas, nothing happens."</b><span>More spend, more hires, same ceiling. So you work harder every year for the same number, while programs worse than yours outsell you.</span></div>
       </div>
       <p class="turn">You built a program that works. <span>What's missing is the machine that sells it.</span></p>
     </div>
@@ -476,7 +480,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="ap-head"><b>Needs your OK</b><span>Your time today <strong id="apClock">0:00</strong> / 10:00</span></div>
           <div class="ap-prog"><i id="apProg"></i></div>
           <div class="ap-list">
-            <div class="ap-item"><span class="tile" style="background:#e3f1ea;color:#0f4a37"><svg class="ico"><use href="#i-play"/></svg></span><span class="t"><b>New ad: "My job is next"</b><span>Built from 2 buyer quotes · est. $390/sale</span></span><span class="b">Approve</span></div>
+            <div class="ap-item"><span class="tile" style="background:#e3f1ea;color:#0f4a37"><svg class="ico"><use href="#i-play"/></svg></span><span class="t"><b>New ad: "My job is next"</b><span>Built from 2 buyer quotes · projected $41 per qualified call</span></span><span class="b">Approve</span></div>
             <div class="ap-item"><span class="tile" style="background:#e9eef6;color:#3b5a8a"><svg class="ico"><use href="#i-mail"/></svg></span><span class="t"><b>Broadcast: "Replay, 48 hours"</b><span>To 12,400 subscribers · Thursday 9am</span></span><span class="b">Approve</span></div>
             <div class="ap-item"><span class="tile" style="background:#f3ece6;color:#8a5a44"><svg class="ico"><use href="#i-user"/></svg></span><span class="t"><b>New closer: Aisha K.</b><span>Passed role-play, 8.6/10</span></span><span class="b">Approve</span></div>
             <div class="ap-item"><span class="tile" style="background:#eef2e4;color:#5b6a2e"><svg class="ico"><use href="#i-trend"/></svg></span><span class="t"><b>Raise Meta budget to $650/day</b><span>Cost per qualified call held at $45 for 7 days</span></span><span class="b">Approve</span></div>
@@ -638,12 +642,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 })();
 </script>
 <script>
-(function () { // live demos: each plays once when it scrolls into view. Reduced motion shows the end state.
+(function () { // live demos: play when a section comes into view, replay every few seconds while it's on screen, reset when it leaves. Reduced motion shows the end state.
   var reduce = !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id) { return document.getElementById(id); }
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function tween(ms, fn) { var t0 = null; function f(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(f); } requestAnimationFrame(f); }
-  function onView(el, fn, th) { if (!el) return; if (reduce) { fn(true); return; } var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); fn(false); } }, { threshold: th || 0.35 }); o.observe(el); }
+  function demo(el, d) { // d: { reset(), play(later), end(), period }
+    if (!el) return;
+    if (reduce) { d.end(); return; }
+    var timers = [], loop = null;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function stop() { timers.forEach(clearTimeout); timers = []; if (loop) clearInterval(loop); loop = null; }
+    function run() { timers.forEach(clearTimeout); timers = []; d.reset(); d.play(later); }
+    d.reset();
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!loop) { run(); loop = setInterval(run, d.period); } }
+      else { stop(); d.reset(); }
+    }, { threshold: 0.3 }).observe(el);
+  }
 
   if (reduce) { var t = document.querySelector('.w-typing'); if (t) t.style.display = 'none'; }
   else {
@@ -652,69 +668,90 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     document.querySelectorAll('.slide').forEach(function (el) { io.observe(el); });
   }
 
-  // Hero portal: the morning report writes itself
+  // Hero portal: the morning report writes itself, then a paid-in-full sale lands with confetti
   var dash = $('dash');
-  if (dash && !reduce) {
-    dash.classList.add('js-dash');
-    $('cash').textContent = money(96800); $('bar').style.width = '97%'; $('closed').textContent = '13';
+  function confetti() {
+    var cols = ['#0f4a37', '#3e8e6e', '#7fe0b6', '#d6eee3', '#f2c14e', '#e86a5a'], rail = dash.querySelector('.w-rail');
+    var x0 = rail.offsetLeft + rail.offsetWidth / 2;
+    for (var i = 0; i < 46; i++) {
+      var c = document.createElement('i'); c.className = 'confetti';
+      c.style.left = (x0 + (Math.random() - .5) * 60) + 'px'; c.style.top = '70px';
+      c.style.background = cols[i % cols.length];
+      c.style.setProperty('--dx', ((Math.random() - .5) * 420) + 'px');
+      c.style.setProperty('--dy', (120 + Math.random() * 360) + 'px');
+      c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      c.style.animationDelay = (Math.random() * .15) + 's';
+      dash.appendChild(c); setTimeout(function (n) { return function () { n.remove(); }; }(c), 1900);
+    }
   }
-  onView(dash, function (still) {
-    if (still) return;
-    var steps = dash.querySelectorAll('.step');
-    function show(i) { steps[i].classList.add('show'); }
-    [400, 1600, 2800, 3900].forEach(function (ms, i) { setTimeout(function () { show(i); }, ms); });
-    setTimeout(function () { steps[3].classList.remove('show'); steps[3].style.display = 'none'; show(4);
-      tween(1200, function (e) { var v = 96800 + 8500 * e; $('cash').textContent = money(v); $('bar').style.width = Math.min(100, v / 1000) + '%'; });
-      $('closed').textContent = '14'; }, 5600);
+  if (dash && !reduce) dash.classList.add('js-dash');
+  demo(dash, {
+    period: 14000,
+    reset: function () { dash.querySelectorAll('.step').forEach(function (s) { s.classList.remove('show'); s.style.display = ''; });
+      $('cash').textContent = money(96800); $('bar').style.width = '97%'; $('closed').textContent = '13'; },
+    end: function () {},
+    play: function (later) {
+      var steps = dash.querySelectorAll('.step');
+      [400, 1600, 2800, 3900].forEach(function (ms, i) { later(function () { steps[i].classList.add('show'); }, ms); });
+      later(function () { steps[3].classList.remove('show'); steps[3].style.display = 'none'; steps[4].classList.add('show'); confetti();
+        tween(1200, function (e) { var v = 96800 + 8500 * e; $('cash').textContent = money(v); $('bar').style.width = Math.min(100, v / 1000) + '%'; });
+        $('closed').textContent = '14'; }, 5600);
+    }
   });
 
-  // Part 1: the calendar only ever fills up
-  var lanes = $('lanes'), cells = [], order = [];
-  var plan = [4,4,3,4,2, 4,3,4,3,3, 3,4,3,4,1];
+  // Part 1: the calendar only ever fills up (it resets only when you scroll away or the loop restarts)
+  var lanes = $('lanes'), cells = [], order = [], plan = [4,4,3,4,2, 4,3,4,3,3, 3,4,3,4,1];
   if (lanes) lanes.querySelectorAll('.slots').forEach(function (s, i) {
     for (var k = 0; k < 4; k++) { var b = document.createElement('i'); s.appendChild(b); cells.push({ el: b, c: s.dataset.c }); }
     for (var j = 0; j < plan[i]; j++) order.push(i * 4 + j);
   });
   var startFilled = Math.round(order.length * 0.72);
-  var tail = order.slice(startFilled).sort(function (a, b) { return (a * 7) % 11 - (b * 7) % 11; });
-  order = order.slice(0, startFilled).concat(tail);
-  function fill(n, mark) { for (var j = 0; j < n; j++) { var c = cells[order[j]]; c.el.className = c.c + (mark && j === n - 1 ? ' new' : ''); } $('fillpct').textContent = Math.round(n / 60 * 100) + '%'; }
-  if (lanes) fill(reduce ? order.length : startFilled);
-  onView(lanes, function (still) {
-    if (still) return;
-    var n = startFilled;
-    var iv = setInterval(function () {
-      n++; fill(n, true);
-      if (n === order.length - 2) $('calToast').classList.add('on');
-      if (n >= order.length) { clearInterval(iv); setTimeout(function () { $('calToast').classList.remove('on'); }, 3500); }
-    }, 650);
+  order = order.slice(0, startFilled).concat(order.slice(startFilled).sort(function (a, b) { return (a * 7) % 11 - (b * 7) % 11; }));
+  function fill(n, mark) { cells.forEach(function (c) { c.el.className = ''; }); for (var j = 0; j < n; j++) { var c = cells[order[j]]; c.el.className = c.c + (mark && j === n - 1 ? ' new' : ''); } $('fillpct').textContent = Math.round(n / 60 * 100) + '%'; }
+  demo(lanes, {
+    period: 16000,
+    reset: function () { fill(startFilled); $('calToast').classList.remove('on'); },
+    end: function () { fill(order.length); },
+    play: function (later) {
+      for (var n = startFilled + 1; n <= order.length; n++) later(function (k) { return function () { fill(k, true); if (k === order.length - 2) $('calToast').classList.add('on'); }; }(n), (n - startFilled) * 650);
+      later(function () { $('calToast').classList.remove('on'); }, (order.length - startFilled) * 650 + 3500);
+    }
   });
 
   // Part 2: a sale lands
-  onView($('lb'), function (still) {
-    var S = 144500, E = 153000;
-    if (still) { $('mCash').textContent = money(E); $('teamCash').textContent = money(408000); $('mRate').textContent = '22.5%'; $('mBar').style.width = '100%'; return; }
-    setTimeout(function () {
-      $('lbToast').classList.add('on'); $('lbMaria').classList.add('lit'); $('mRate').textContent = '22.5%';
-      tween(1000, function (e) { $('mCash').textContent = money(S + (E - S) * e); $('teamCash').textContent = money(399500 + 8500 * e); $('mBar').style.width = (94 + 6 * e) + '%'; });
-      setTimeout(function () { $('lbToast').classList.remove('on'); $('lbMaria').classList.remove('lit'); }, 4200);
-    }, 900);
+  demo($('lb'), {
+    period: 9000,
+    reset: function () { $('mCash').textContent = money(144500); $('teamCash').textContent = money(399500); $('mRate').textContent = '21.3%'; $('mBar').style.width = '94%'; $('lbToast').classList.remove('on'); $('lbMaria').classList.remove('lit'); },
+    end: function () { $('mCash').textContent = money(153000); $('teamCash').textContent = money(408000); $('mRate').textContent = '22.5%'; $('mBar').style.width = '100%'; },
+    play: function (later) {
+      later(function () {
+        $('lbToast').classList.add('on'); $('lbMaria').classList.add('lit'); $('mRate').textContent = '22.5%';
+        tween(1000, function (e) { $('mCash').textContent = money(144500 + 8500 * e); $('teamCash').textContent = money(399500 + 8500 * e); $('mBar').style.width = (94 + 6 * e) + '%'; });
+      }, 900);
+      later(function () { $('lbToast').classList.remove('on'); $('lbMaria').classList.remove('lit'); }, 5100);
+    }
   });
 
   // Part 3: the queue clears against the 10-minute clock
-  onView($('ap'), function (still) {
-    var items = document.querySelectorAll('#ap .ap-item'), secs = [95, 190, 290, 400];
-    function done(i) { items[i].classList.add('done'); items[i].querySelector('.b').textContent = 'Approved ✓';
-      var s = secs[i]; $('apClock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); $('apProg').style.width = (s / 6) + '%'; }
-    if (still) { for (var i = 0; i < 4; i++) done(i); return; }
-    [900, 2100, 3300, 4500].forEach(function (ms, i) { setTimeout(function () { done(i); }, ms); });
+  var apItems = document.querySelectorAll('#ap .ap-item'), secs = [95, 190, 290, 400];
+  function apSet(n) { apItems.forEach(function (it, i) { it.classList.toggle('done', i < n); it.querySelector('.b').textContent = i < n ? 'Approved ✓' : 'Approve'; });
+    var s = n ? secs[n - 1] : 0; $('apClock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); $('apProg').style.width = (s / 6) + '%'; }
+  demo($('ap'), {
+    period: 9000,
+    reset: function () { apSet(0); },
+    end: function () { apSet(4); },
+    play: function (later) { [900, 2100, 3300, 4500].forEach(function (ms, i) { later(function () { apSet(i + 1); }, ms); }); }
   });
 
-  // 90 days: click a phase, or let it advance until you click
-  var phases = document.querySelectorAll('.phase'), scrs = document.querySelectorAll('.scr'), cur = 0, auto = null;
+  // 90 days: click a phase, or let it advance while it's on screen
+  var phases = document.querySelectorAll('.phase'), scrs = document.querySelectorAll('.scr'), cur = 0, auto = null, touched = false;
   function go(p) { cur = p; phases.forEach(function (b, i) { b.classList.toggle('on', i === p); b.setAttribute('aria-selected', i === p); }); scrs.forEach(function (s, i) { s.classList.toggle('on', i === p); }); }
-  phases.forEach(function (b) { b.addEventListener('click', function () { if (auto) clearInterval(auto); auto = null; go(+b.dataset.p); }); });
-  onView(document.querySelector('.ninety'), function (still) { if (!still) auto = setInterval(function () { go((cur + 1) % 3); }, 4500); }, 0.4);
+  phases.forEach(function (b) { b.addEventListener('click', function () { touched = true; if (auto) clearInterval(auto); auto = null; go(+b.dataset.p); }); });
+  var nin = document.querySelector('.ninety');
+  if (nin && !reduce) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting && !touched && !auto) auto = setInterval(function () { go((cur + 1) % 3); }, 4500);
+    else if (!es[0].isIntersecting && auto) { clearInterval(auto); auto = null; }
+  }, { threshold: 0.4 }).observe(nin);
 })();
 </script>
 </body>
