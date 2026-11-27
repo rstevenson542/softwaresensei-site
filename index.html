@@ -345,6 +345,33 @@ footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; a
   footer .wrap { grid-template-columns: 1fr; } footer { padding-bottom: 96px; }
 }
 
+
+/* Mobile polish (phone check, 2026-11-27) */
+@media (max-width: 600px) {
+  .nav .btn { padding: 9px 12px; font-size: 13.5px; }
+  .hero { padding-top: 48px; }
+  .hero .lead { font-size: 17.5px; }
+  .cta-row { flex-direction: column; gap: 12px; }
+  .cta-note { text-align: center; font-size: 14px; }
+  .steps { gap: 22px; }
+  .steps div { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; column-gap: 14px; row-gap: 4px; }
+  .steps .bubble { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+  .steps .bubble .ico { width: 21px; height: 21px; }
+  .steps b { font-size: 18px; flex: 1; }
+  .steps span:last-child { flex-basis: 100%; padding-left: 58px; max-width: none; font-size: 15px; }
+  .d90 { border-radius: 14px; text-align: center; font-size: 15px; padding: 12px 18px; }
+  .ui { padding: 16px; }
+  .ui-head { flex-wrap: wrap; gap: 4px 12px; }
+  .lb-row.hd span:nth-child(4) { display: none; }
+  .ap-list { padding: 12px; }
+  .ap-item { padding: 10px 12px; gap: 10px; }
+  .ap-item .tile { display: none; }
+  .ap-item .b { padding: 6px 10px; font-size: 12px; }
+  .check span:last-child { white-space: nowrap; }
+  .phase { padding: 14px 16px; }
+  .quotes b { font-size: 21px; }
+}
+
 /* Motion: slide in once; off for reduced motion */
 .js .slide { opacity: 0; transform: translateX(-40px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .js .slide.r { transform: translateX(40px); }
